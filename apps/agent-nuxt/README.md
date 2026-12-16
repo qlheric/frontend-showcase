@@ -18,7 +18,7 @@ Project C of the frontend showcase monorepo: an **AI agent workbench** built wit
 | 8 | **Workflow canvas (`@xyflow/vue`)** — 6 node kinds (`trigger/retrieve/llm/tool/condition/output`), custom node with condition `true`/`false` handles, palette add, drag/connect/delete, cycle/duplicate/direction/condition-handle validation, node inspector, issue list, mini-map/controls, reset; loaded client-only to keep SSR stable | `app/pages/workflows.vue`, `app/components/WorkflowCanvas.vue`, `WorkflowNode.vue`, `WorkflowInspector.vue`, `app/lib/workflow.ts` |
 | 9 | **Deterministic run simulation** — topological sort (Kahn, stable ordering, cycle ⇒ error), condition threshold vs deterministic LLM confidence (0.60–0.99), unreachable branches marked skipped, per-step status/duration/output in the inspector; default graph routes the passing branch (0.88 ≥ 0.80) and skips `记录复核工单 → 输出复核结果`; threshold 0.95 routes the review branch | `app/lib/workflow.ts`, `app/pages/workflows.vue` |
 | 10 | **Design tokens, dark-first theming, a11y** — `@showcase/tokens` + `@showcase/ui-vue` only; dark default, light via `data-theme="light"` on `<html>` persisted in `forge.theme`, inline head script prevents flash; skip link, landmarks, labelled controls, `aria-live`/`role="alert"`, focus-visible rings, reduced-motion CSS; axe-core assertions in tests | `app/stores/theme.ts`, `app/components/ThemeToggle.vue`, `app/layouts/default.vue`, `app/assets/css/app.css`, `app/assets/css/flow.css` |
-| 11 | **Quality** — 115 tests in 12 files (Vitest + `@vue/test-utils` + happy-dom + axe-core), `nuxt typecheck` clean, production build verified, SSR/SSE verified against the built Nitro server; Playwright config + E2E specs delivered unexecuted (no browsers installed) | `test/**/*.spec.ts`, `vitest.config.ts`, `playwright.config.ts`, `e2e/*.spec.ts` |
+| 11 | **Quality** — 116 tests in 12 files (Vitest + `@vue/test-utils` + happy-dom + axe-core), `nuxt typecheck` clean, production build verified, SSR/SSE verified against the built Nitro server; **11 Playwright E2E tests pass** against the production build (`playwright.config.ts` always boots its own server) | `test/**/*.spec.ts`, `vitest.config.ts`, `playwright.config.ts`, `e2e/*.spec.ts` |
 
 ## Architecture
 
@@ -44,8 +44,8 @@ apps/agent-nuxt/
     assets/css/          app.css (base + markdown + shiki dual-theme), flow.css (Vue Flow token overrides)
   public/                favicon.svg, og.svg
   test/                  setup.ts (happy-dom shims), helpers/, pure-logic + store + component + a11y specs
-  e2e/                   landing, theme, chat, workflows specs (unexecuted)
-  playwright.config.ts   production Nitro build on 127.0.0.1:4173 with NUXT_MOCK_SPEED=0
+  e2e/                   landing, theme, chat, workflows specs (11 tests, executed)
+  playwright.config.ts   production Nitro build on 127.0.0.1:4173 with NUXT_MOCK_SPEED=0, reuseExistingServer: false
 ```
 
 ### SSE protocol
@@ -91,10 +91,10 @@ pnpm -C "G:\MIniMax code-work\frontend-showcase" --filter @showcase/agent-nuxt r
 pnpm -C "G:\MIniMax code-work\frontend-showcase" --filter @showcase/agent-nuxt run test       # vitest run (happy-dom)
 pnpm -C "G:\MIniMax code-work\frontend-showcase" --filter @showcase/agent-nuxt run build      # nuxt build → .output/server/index.mjs
 pnpm -C "G:\MIniMax code-work\frontend-showcase" --filter @showcase/agent-nuxt run preview    # serve the build locally
-pnpm -C "G:\MIniMax code-work\frontend-showcase" --filter @showcase/agent-nuxt run test:e2e   # Playwright (browsers NOT installed here)
+pnpm -C "G:\MIniMax code-work\frontend-showcase" --filter @showcase/agent-nuxt run test:e2e   # Playwright E2E against .output build (build first)
 ```
 
-E2E notes: `playwright.config.ts` starts the **production build** (`node .output/server/index.mjs`) on `127.0.0.1:4173` with `NUXT_MOCK_SPEED=0` and supports `E2E_PORT`. Run `build` first. Browsers are **not** installed in this workspace and were intentionally not installed, so `test:e2e` is delivered unverified. To run: `pnpm --filter @showcase/agent-nuxt exec playwright install chromium`, then `pnpm --filter @showcase/agent-nuxt run build` and `run test:e2e`.
+E2E notes: `playwright.config.ts` starts the **production build** (`node .output/server/index.mjs`) on `127.0.0.1:4173` with `NUXT_MOCK_SPEED=0` and supports `E2E_PORT`. Run `build` first. Playwright Chromium is installed in this workspace and the 11 specs pass (`11 passed` in ~8 s). `reuseExistingServer` is `false`: the suite always boots its own server from the current `.output` build and fails fast if the port is already occupied instead of testing a stale/foreign server.
 
 ### Provider switch (runtime env)
 
@@ -110,13 +110,13 @@ E2E notes: `playwright.config.ts` starts the **production build** (`node .output
 
 ## Testing & verification
 
-- **Unit / component / a11y (Vitest 5, happy-dom)** — 12 files, 115 tests:
+- **Unit / component / a11y (Vitest 5, happy-dom)** — 12 files, 116 tests:
   - `test/sse.spec.ts` — incremental parser, CRLF, comments, flush, abort error.
   - `test/chat-events.spec.ts` — event payload shape validation.
   - `test/mock-llm.spec.ts` — hashing, RNG, chunking (surrogate-safe), scenario routing, tool pairing, determinism, seed derivation, token reassembly, SSE frame format.
   - `test/workflow.spec.ts` — node factory, default graph, topological order, cycle detection, validation issues, both run branches, determinism, clone/normalize.
   - `test/markdown.spec.ts` — sanitization (script/event handlers/`javascript:`/form controls), raw-HTML escaping, safe links, fence escaping, injected highlighter, Shiki dual-theme highlight.
-  - `test/chat-store.spec.ts` — SSE state machine via stubbed `fetch` (tools, usage, regenerate, stop/interrupt, HTTP/SSE/network errors, missing `done`, history trimming, concurrency, hydration sanitization, conversation CRUD).
+  - `test/chat-store.spec.ts` — SSE state machine via stubbed `fetch` (tools, usage, regenerate, stop/interrupt, HTTP/SSE/network errors, missing `done`, history trimming, concurrency, hydration sanitization, conversation CRUD) plus a `watch`-based regression test that streamed mutations happen on the **reactive proxies** (send and regenerate emit `streaming → done` to observers).
   - `test/theme.spec.ts` + `test/a11y.spec.ts` — dark/light persistence; axe-core scans of ToolCallCard, ChatComposer (idle/streaming), ChatSidebar, RunTimeline, ChatMessage (markdown + table), WorkflowInspector (condition + llm), LandingPreview, ThemeToggle.
   - `test/components/*.spec.ts` — ToolCallCard, MarkdownContent, ChatComposer, WorkflowInspector interactions.
 - **Typecheck** — `nuxt typecheck` exits 0 (only the intentional `@nuxt/robots` warning about disallowing `/api/**`).
@@ -128,7 +128,11 @@ E2E notes: `playwright.config.ts` starts the **production build** (`node .output
   - `GET /api/chat/config` → `{"provider":"mock","model":"forge-mock-1","deterministic":true,"streaming":"sse","tools":true}`.
   - `POST /api/chat/stream` → 200 `text/event-stream; charset=utf-8`, `Cache-Control: no-transform, no-cache`, `X-Accel-Buffering: no`; contains `run_start/tool_start/tool_end/token/done`; repeated request is byte-identical; empty messages or assistant-last → 400.
   - `/favicon.svg` and `/og.svg` → 200 `image/svg+xml`.
-- **E2E** — `e2e/{landing,theme,chat,workflows}.spec.ts` are written to the above verified contracts but **not executed** (Playwright browsers are not installed).
+- **E2E** — `pnpm --filter @showcase/agent-nuxt run test:e2e` (after `build`): **11 passed** in ~7.6 s on Chromium. Covers SSR HTML/SEO/JSON-LD/sitemap/robots/config, landing navigation, theme persistence, chat streaming + tool cards + `pre.shiki` + regenerate + reload persistence + conversation switching + raw SSE contract, and workflow default run / threshold-0.95 review branch / palette add + reset.
+
+### Chat store reactivity
+
+The store mutates messages **through the reactive proxies** stored in `conversations` (see `createConversation()` returning `conversations.value[0]` and `pushMessage()` returning the last element of `conversation.messages`). Mutating the raw draft object created by `createAssistantMessage()` would bypass Vue reactivity: direct template reads (`content`, `usage`, `toolCalls`) would appear on the next unrelated render, but cached computeds in `ChatMessage.vue` (`statusLabel`, `isStreaming`, `canRegenerate`, `durationText`) would stay stale forever and `MarkdownContent` would never receive the settled `streaming: false` transition. A `watch`-based unit test in `test/chat-store.spec.ts` guards this for both `sendMessage` and `regenerate`.
 
 ### Test-environment shims (`test/setup.ts`)
 
@@ -152,7 +156,8 @@ Neither shim touches app code; both only activate when their probe detects the b
 
 ## Known limitations
 
-- **E2E unexecuted** — specs are unverified; canvas node-click / reka-ui select interactions in `workflows.spec.ts` and the localStorage reload assertions in `chat.spec.ts` are the most likely places to need selector tweaks once browsers are available.
+- **E2E runs Chromium only** — one desktop project (`chromium-desktop`, 1440×900); no Firefox/WebKit projects and no mobile viewport coverage. Canvas interactions (node click, reka-ui threshold select, palette add, reset) and chat flows (streaming, regenerate, reload persistence) are all covered and passing.
+- **E2E requires port 4173 to be free** — `reuseExistingServer: false` deliberately fails fast when another process occupies the port; set `E2E_PORT` to use a different port.
 - **`openai-compatible` provider path is untested against a real endpoint** (no key/endpoint in this workspace); it emits no tool events and maps upstream errors to an `error` event.
 - **Markdown is client-rendered** — conversation history lives in `localStorage`, so message bodies are never part of SSR HTML; SSR only renders the chat shell.
 - **Mock answers are canned per scenario** — intent is keyword-based (workflow/code/research/general); tool calls are simulated, not executed.

@@ -4,8 +4,8 @@ import { expect, test } from '@playwright/test';
  * Chat workbench: Nitro BFF SSE streaming, tool-call cards, sanitized Shiki
  * markdown, regeneration, persistence and the raw SSE contract.
  *
- * Delivered unexecuted — Playwright browsers are not installed in this
- * workspace. The webServer runs the production build with NUXT_MOCK_SPEED=0.
+ * Runs against the production Nitro build started by `playwright.config.ts`
+ * with NUXT_MOCK_SPEED=0 (Playwright Chromium is installed in this workspace).
  */
 test.describe('Forge chat workbench', () => {
   test('streams a tool-using reply, highlights markdown and regenerates', async ({ page }) => {

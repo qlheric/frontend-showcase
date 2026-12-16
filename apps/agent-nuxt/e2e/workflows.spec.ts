@@ -4,8 +4,8 @@ import { expect, test } from '@playwright/test';
  * Workflow canvas (@xyflow/vue): default graph, run simulation with branch
  * skipping, node inspector edits and palette add / reset.
  *
- * Delivered unexecuted — Playwright browsers are not installed in this
- * workspace.
+ * Runs against the production Nitro build started by `playwright.config.ts`
+ * (Playwright Chromium is installed in this workspace).
  */
 test.describe('Forge workflow canvas', () => {
   test.beforeEach(async ({ page }) => {

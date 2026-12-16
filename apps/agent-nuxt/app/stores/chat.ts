@@ -151,7 +151,22 @@ export const useChatStore = defineStore('chat', () => {
     activeId.value = conversation.id;
     runError.value = null;
     persist();
-    return conversation;
+    // Return the reactive proxy stored in the array, never the raw object:
+    // sendMessage()/runAssistant() mutate this record as stream events arrive,
+    // and raw-object mutations bypass Vue reactivity, leaving cached computeds
+    // (status badge, streaming flag, regenerate button) stale forever.
+    return conversations.value[0] ?? conversation;
+  }
+
+  /**
+   * Push a message and return the reactive proxy back from the array. Mutating
+   * the raw object created by `createAssistantMessage` would not notify Vue,
+   * so streamed tokens / tool updates / the final `done` status would only show
+   * up incidentally when some unrelated reactive value forces a re-render.
+   */
+  function pushMessage(conversation: Conversation, message: ChatMessage): ChatMessage {
+    conversation.messages.push(message);
+    return conversation.messages[conversation.messages.length - 1] ?? message;
   }
 
   function selectConversation(id: string): void {
@@ -312,7 +327,7 @@ export const useChatStore = defineStore('chat', () => {
     if (!content || isStreaming.value) return;
     const conversation = activeConversation.value ?? createConversation();
     const now = Date.now();
-    conversation.messages.push({
+    pushMessage(conversation, {
       id: createId('msg'),
       role: 'user',
       content,
@@ -324,8 +339,7 @@ export const useChatStore = defineStore('chat', () => {
       conversation.title = deriveTitle(content);
     }
     conversation.updatedAt = now;
-    const assistant = createAssistantMessage(conversation.seed, 0);
-    conversation.messages.push(assistant);
+    const assistant = pushMessage(conversation, createAssistantMessage(conversation.seed, 0));
     persist();
     await runAssistant(conversation, assistant);
   }
@@ -348,8 +362,10 @@ export const useChatStore = defineStore('chat', () => {
     if (!hasUserMessage) return;
     conversation.messages.splice(index);
     const attempt = (previous.attempt ?? 0) + 1;
-    const assistant = createAssistantMessage((conversation.seed + attempt) >>> 0, attempt);
-    conversation.messages.push(assistant);
+    const assistant = pushMessage(
+      conversation,
+      createAssistantMessage((conversation.seed + attempt) >>> 0, attempt),
+    );
     conversation.updatedAt = Date.now();
     persist();
     await runAssistant(conversation, assistant);

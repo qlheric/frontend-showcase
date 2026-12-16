@@ -4,8 +4,8 @@ import { expect, test } from '@playwright/test';
  * Landing page: SSR output, SEO metadata, structured data, sitemap/robots and
  * the public chat config endpoint.
  *
- * Written against the real Nitro build; delivered unexecuted because
- * Playwright browsers are not installed in this workspace.
+ * Runs against the production Nitro build started by `playwright.config.ts`
+ * (Playwright Chromium is installed in this workspace).
  */
 test.describe('Forge landing & SEO', () => {
   test('SSR HTML already contains hero copy, meta tags and FAQ JSON-LD', async ({ request }) => {

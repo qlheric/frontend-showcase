@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { watch } from 'vue';
 import { createPinia, setActivePinia } from 'pinia';
 import { useChatStore } from '~/stores/chat';
 import { CHAT_STORAGE_KEY } from '#shared/chat';
@@ -323,6 +324,63 @@ describe('chat store streaming', () => {
     store.stop();
     await pending;
     expect(store.isStreaming).toBe(false);
+  });
+});
+
+describe('chat store reactivity', () => {
+  it('mutates the reactive message proxy so watchers observe streaming → done on send and regenerate', async () => {
+    const source = createMockSseStream();
+    source.push(runStart(31));
+    source.push(sseFrame('tool_start', { id: 'call_1', name: 'search_docs', arguments: { query: 'x' } }));
+    source.push(sseFrame('tool_end', { id: 'call_1', status: 'success', result: 'ok', durationMs: 10 }));
+    source.push(sseFrame('token', { delta: '第一轮' }));
+    source.push(doneFrame(7));
+    source.close();
+    stubStream(source);
+
+    const store = useChatStore();
+    const statuses: string[] = [];
+    const toolCounts: number[] = [];
+    // Mirrors what a component computed property sees: reactive reads through
+    // the store's public getters. Raw-object mutations would never fire these.
+    watch(
+      () => store.activeConversation?.messages.at(-1)?.status,
+      (status) => {
+        if (status) statuses.push(status);
+      },
+      { flush: 'sync' },
+    );
+    watch(
+      () => store.activeConversation?.messages.at(-1)?.toolCalls.length ?? 0,
+      (count) => toolCounts.push(count),
+      { flush: 'sync' },
+    );
+
+    await store.sendMessage('你好');
+
+    expect(statuses).toContain('streaming');
+    expect(statuses.at(-1)).toBe('done');
+    expect(toolCounts).toContain(1);
+    expect(store.activeConversation?.messages.at(-1)?.content).toBe('第一轮');
+
+    // Regenerating must also mutate the proxy pushed into the reactive array.
+    statuses.length = 0;
+    toolCounts.length = 0;
+    const second = createMockSseStream();
+    second.push(runStart(32));
+    second.push(sseFrame('token', { delta: '第二轮' }));
+    second.push(doneFrame(8));
+    second.close();
+    stubStream(second);
+
+    await store.regenerate();
+
+    expect(statuses).toEqual(['streaming', 'done']);
+    expect(store.activeConversation?.messages.at(-1)).toMatchObject({
+      content: '第二轮',
+      status: 'done',
+      attempt: 1,
+    });
   });
 });
 
