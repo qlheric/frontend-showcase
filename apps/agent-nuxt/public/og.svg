@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <radialGradient id="bg1" cx="18%" cy="0%" r="80%">
+      <stop offset="0" stop-color="#272c7a" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#05070b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bg2" cx="95%" cy="100%" r="70%">
+      <stop offset="0" stop-color="#1795d0" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#05070b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9fabff"/>
+      <stop offset="1" stop-color="#4750e0"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#262f3f" stroke-width="1" stroke-opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="#05070b"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#bg1)"/>
+  <rect width="1200" height="630" fill="url(#bg2)"/>
+
+  <!-- brand mark -->
+  <rect x="76" y="72" width="64" height="64" rx="16" fill="#0d111a" stroke="url(#mark)" stroke-width="3"/>
+  <path d="M108 86l5.2 13.8L127 105l-13.8 5.2L108 124l-5.2-13.8L89 105l13.8-5.2z" fill="url(#mark)"/>
+  <text x="160" y="100" fill="#f6f8fb" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="30" font-weight="700">Forge</text>
+  <text x="160" y="128" fill="#8f9db3" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">Agent 工作台</text>
+
+  <!-- headline -->
+  <text x="76" y="252" fill="#f6f8fb" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="68" font-weight="700">把 Agent 的每一步，</text>
+  <text x="76" y="336" fill="#9fabff" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="68" font-weight="700">摊开在台面上。</text>
+  <text x="76" y="402" fill="#b9c4d4" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="25">Nuxt 4 SSR · Nitro BFF 流式对话 · 工具调用可视化 · 受控 Markdown · 可运行工作流画布</text>
+
+  <!-- chips -->
+  <g font-family="Consolas, ui-monospace, monospace" font-size="18">
+    <rect x="76" y="456" width="150" height="44" rx="22" fill="#0d111a" stroke="#3a4558"/>
+    <text x="98" y="484" fill="#86cdf2">text/event-stream</text>
+    <rect x="242" y="456" width="132" height="44" rx="22" fill="#0d111a" stroke="#3a4558"/>
+    <text x="264" y="484" fill="#7fd9b0">forge-mock-1</text>
+    <rect x="390" y="456" width="126" height="44" rx="22" fill="#0d111a" stroke="#3a4558"/>
+    <text x="412" y="484" fill="#ffd07a">0 API keys</text>
+  </g>
+
+  <!-- run card -->
+  <g transform="translate(760 150)">
+    <rect width="372" height="352" rx="20" fill="#0d111a" stroke="#262f3f" stroke-width="2"/>
+    <rect x="1" y="1" width="370" height="48" rx="19" fill="#171d29"/>
+    <circle cx="26" cy="25" r="5" fill="#5a66f5"/>
+    <circle cx="44" cy="25" r="5" fill="#3a4558"/>
+    <circle cx="62" cy="25" r="5" fill="#3a4558"/>
+    <text x="88" y="30" fill="#8f9db3" font-family="Consolas, ui-monospace, monospace" font-size="14">forge · run_7k2</text>
+
+    <rect x="20" y="70" width="332" height="44" rx="10" fill="#171d29" stroke="#262f3f"/>
+    <circle cx="42" cy="92" r="8" fill="#272c7a"/>
+    <text x="60" y="98" fill="#f6f8fb" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="15">设计一个工单分流工作流</text>
+
+    <rect x="20" y="128" width="332" height="38" rx="9" fill="#05070b" stroke="#262f3f"/>
+    <text x="36" y="153" fill="#9fabff" font-family="Consolas, ui-monospace, monospace" font-size="14">search_docs</text>
+    <text x="154" y="153" fill="#8f9db3" font-family="Consolas, ui-monospace, monospace" font-size="13">topK: 3</text>
+    <text x="292" y="153" fill="#7fd9b0" font-family="Consolas, ui-monospace, monospace" font-size="13">✓ 0.31s</text>
+
+    <rect x="20" y="174" width="332" height="38" rx="9" fill="#05070b" stroke="#262f3f"/>
+    <text x="36" y="199" fill="#9fabff" font-family="Consolas, ui-monospace, monospace" font-size="14">run_tests</text>
+    <text x="154" y="199" fill="#8f9db3" font-family="Consolas, ui-monospace, monospace" font-size="13">sse.spec.ts</text>
+    <text x="292" y="199" fill="#7fd9b0" font-family="Consolas, ui-monospace, monospace" font-size="13">✓ 0.84s</text>
+
+    <rect x="20" y="228" width="332" height="98" rx="10" fill="#05070b" stroke="#262f3f"/>
+    <text x="36" y="256" fill="#f6f8fb" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700">## 工单分流工作流</text>
+    <text x="36" y="284" fill="#9fabff" font-family="Consolas, ui-monospace, monospace" font-size="13">const branch = confidence &gt;= 0.8</text>
+    <text x="36" y="306" fill="#7fd9b0" font-family="Consolas, ui-monospace, monospace" font-size="13">  ? "pass" : "review";</text>
+  </g>
+</svg>

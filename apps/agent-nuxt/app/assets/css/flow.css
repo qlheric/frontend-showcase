@@ -1,0 +1,139 @@
+/*
+ * @xyflow/vue theming. The library ships its defaults in `@layer xyflow`;
+ * unlayered rules here win the cascade and map every variable to a token.
+ */
+
+.flow-canvas .vue-flow {
+  --xy-background-color: transparent;
+  --xy-background-pattern-dots-color: var(--color-border-default);
+  --xy-background-pattern-lines-color: var(--color-border-subtle);
+  --xy-background-pattern-cross-color: var(--color-border-subtle);
+  --xy-edge-stroke: var(--color-border-strong);
+  --xy-edge-stroke-width: 1.6;
+  --xy-edge-stroke-selected: var(--color-border-brand);
+  --xy-connectionline-stroke: var(--color-border-brand);
+  --xy-connectionline-stroke-width: 1.6;
+  --xy-minimap-background-color: var(--color-bg-raised);
+  --xy-minimap-mask-background-color: color-mix(in srgb, var(--color-bg-canvas) 62%, transparent);
+  --xy-minimap-mask-stroke-color: transparent;
+  --xy-minimap-node-background-color: var(--color-border-strong);
+  --xy-minimap-node-stroke-color: transparent;
+  --xy-controls-button-background-color: var(--color-bg-raised);
+  --xy-controls-button-background-color-hover: var(--color-bg-sunken);
+  --xy-controls-button-color: var(--color-text-secondary);
+  --xy-controls-button-color-hover: var(--color-text-primary);
+  --xy-controls-button-border-color: var(--color-border-subtle);
+  --xy-controls-box-shadow: var(--shadow-md);
+  --xy-node-background-color: transparent;
+  --xy-node-border: none;
+  --xy-node-border-radius: 0;
+  --xy-node-boxshadow-hover: none;
+  --xy-node-boxshadow-selected: none;
+  --xy-handle-background-color: var(--color-bg-raised);
+  --xy-handle-border-color: var(--color-border-brand);
+  --xy-attribution-background-color: color-mix(in srgb, var(--color-bg-surface) 70%, transparent);
+  background-color: var(--color-bg-surface);
+}
+
+.flow-canvas .vue-flow__node {
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  box-shadow: none;
+  font-size: inherit;
+}
+
+.flow-canvas .vue-flow__node:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.flow-canvas .vue-flow__edge-path {
+  stroke: var(--color-border-strong);
+}
+
+.flow-canvas .vue-flow__edge.selected .vue-flow__edge-path,
+.flow-canvas .vue-flow__edge:hover .vue-flow__edge-path {
+  stroke: var(--color-border-brand);
+}
+
+.flow-canvas .vue-flow__connection-path {
+  stroke: var(--color-border-brand);
+}
+
+.flow-canvas .vue-flow__handle {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--color-border-brand);
+  background-color: var(--color-bg-raised);
+  transition:
+    transform var(--motion-duration-fast) var(--motion-easing-standard),
+    background-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.flow-canvas .vue-flow__handle:hover {
+  transform: scale(1.25);
+  background-color: var(--color-action-primary-bg);
+}
+
+.flow-canvas .vue-flow__controls {
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.flow-canvas .vue-flow__controls-button {
+  width: 30px;
+  height: 30px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  color: var(--color-text-secondary);
+  fill: currentColor;
+}
+
+.flow-canvas .vue-flow__controls-button:hover {
+  background-color: var(--color-action-ghost-bg-hover);
+  color: var(--color-text-primary);
+}
+
+.flow-canvas .vue-flow__controls-button svg {
+  fill: currentColor;
+}
+
+.flow-canvas .vue-flow__minimap {
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.flow-canvas .vue-flow__minimap-mask {
+  fill: var(--xy-minimap-mask-background-color);
+}
+
+.flow-canvas .vue-flow__attribution {
+  padding: 2px 6px;
+  border-radius: var(--radius-sm) 0 0 0;
+  font-size: 10px;
+}
+
+.flow-canvas .vue-flow__attribution a {
+  color: var(--color-text-tertiary);
+}
+
+.flow-canvas .vue-flow__panel {
+  margin: 12px;
+}
+
+.flow-canvas .flow-hint {
+  padding: 5px 10px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-full);
+  background-color: color-mix(in srgb, var(--color-bg-surface) 82%, transparent);
+  color: var(--color-text-tertiary);
+  font-size: 11px;
+  line-height: 1.4;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+}
