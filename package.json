@@ -11,7 +11,7 @@
     "tokens:build": "pnpm --filter @showcase/tokens build",
     "ui:build": "pnpm --filter @showcase/ui-vue build",
     "build:packages": "pnpm --filter @showcase/tokens build && pnpm --filter @showcase/ui-vue build",
-    "build:apps": "pnpm --filter './apps/*' build",
+    "build:apps": "pnpm --filter @showcase/admin-vue --filter @showcase/console-react --filter @showcase/agent-nuxt build",
     "build": "pnpm run build:packages && pnpm run build:apps",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",

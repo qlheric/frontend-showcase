@@ -56,11 +56,11 @@ jobs:
       - name: Build workspace packages
         run: pnpm run build:packages
       - name: Typecheck
-        run: pnpm --filter './apps/*' typecheck
+        run: pnpm --filter @showcase/admin-vue --filter @showcase/console-react --filter @showcase/agent-nuxt typecheck
       - name: Unit tests
-        run: pnpm --filter './apps/*' test
+        run: pnpm --filter @showcase/admin-vue --filter @showcase/console-react --filter @showcase/agent-nuxt test
       - name: Build
-        run: pnpm --filter './apps/*' build
+        run: pnpm --filter @showcase/admin-vue --filter @showcase/console-react --filter @showcase/agent-nuxt build
 
   e2e:
     name: E2E (Playwright)
@@ -79,4 +79,4 @@ jobs:
       - name: Install Chromium
         run: pnpm exec playwright install --with-deps chromium
       - name: Run E2E suites
-        run: pnpm --filter './apps/*' test:e2e
+        run: pnpm --filter @showcase/admin-vue --filter @showcase/console-react --filter @showcase/agent-nuxt test:e2e
