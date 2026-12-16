@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta
+      name="description"
+      content="Pulse // Grid — 边缘集群实时数据指挥舱：Web Worker 事件流、时间线回放、ECharts 联动视图与虚拟化事件表。"
+    />
+    <title>Pulse · 实时数据指挥舱</title>
+    <style>
+      /* Pre-appearance fallback only; once JS loads every colour comes from @showcase/tokens. */
+      html,
+      body {
+        margin: 0;
+        background: #05070b;
+        color: #b9c4d4;
+      }
+      #root {
+        min-height: 100dvh;
+      }
+      #boot {
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        font:
+          13px/1.5 system-ui,
+          -apple-system,
+          'Segoe UI',
+          'PingFang SC',
+          'Microsoft YaHei',
+          sans-serif;
+        letter-spacing: 0.08em;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"><div id="boot">正在接入遥测数据流…</div></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
