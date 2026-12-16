@@ -1,0 +1,38 @@
+{
+  "name": "frontend-showcase",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.22.0",
+  "engines": {
+    "node": ">=22.22.3"
+  },
+  "scripts": {
+    "tokens:build": "pnpm --filter @showcase/tokens build",
+    "ui:build": "pnpm --filter @showcase/ui-vue build",
+    "build:packages": "pnpm --filter @showcase/tokens build && pnpm --filter @showcase/ui-vue build",
+    "build:apps": "pnpm --filter './apps/*' build",
+    "build": "pnpm run build:packages && pnpm run build:apps",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "test:e2e": "pnpm -r test:e2e",
+    "lint": "oxlint .",
+    "format": "oxfmt .",
+    "dev:admin": "pnpm --filter @showcase/admin-vue dev",
+    "dev:console": "pnpm --filter @showcase/console-react dev",
+    "dev:agent": "pnpm --filter @showcase/agent-nuxt dev",
+    "storybook": "pnpm --filter @showcase/ui-vue storybook"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "simple-git-hooks": "^2.14.0",
+    "typescript": "^7.0.2"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm exec oxlint .",
+    "commit-msg": "pnpm exec commitlint --edit $1"
+  }
+}

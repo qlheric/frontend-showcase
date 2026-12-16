@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_OPTIONS: --max-old-space-size=4096
+
+jobs:
+  packages:
+    name: Packages (tokens + ui-vue)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Tokens — build
+        run: pnpm --filter @showcase/tokens build
+      - name: Tokens — test
+        run: pnpm --filter @showcase/tokens test
+      - name: Tokens — typecheck
+        run: pnpm --filter @showcase/tokens typecheck
+      - name: ui-vue — typecheck
+        run: pnpm --filter @showcase/ui-vue typecheck
+      - name: ui-vue — unit tests
+        run: pnpm --filter @showcase/ui-vue test
+      - name: ui-vue — library build
+        run: pnpm --filter @showcase/ui-vue build
+      - name: ui-vue — Storybook build
+        run: pnpm --filter @showcase/ui-vue build-storybook
+      - name: Lint
+        run: pnpm exec oxlint .
+
+  apps:
+    name: Apps (typecheck + test + build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build workspace packages
+        run: pnpm run build:packages
+      - name: Typecheck
+        run: pnpm --filter './apps/*' typecheck
+      - name: Unit tests
+        run: pnpm --filter './apps/*' test
+      - name: Build
+        run: pnpm --filter './apps/*' build
+
+  e2e:
+    name: E2E (Playwright)
+    runs-on: ubuntu-latest
+    needs: [packages, apps]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build workspace packages
+        run: pnpm run build:packages
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Run E2E suites
+        run: pnpm --filter './apps/*' test:e2e

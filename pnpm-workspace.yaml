@@ -1,0 +1,23 @@
+packages:
+  - 'packages/*'
+  - 'apps/*'
+allowBuilds:
+  esbuild: true
+  simple-git-hooks: true
+minimumReleaseAgeExclude:
+  - '@bundled-es-modules/glob@15.0.5'
+  - '@intlify/core-base@11.5.2'
+  - '@intlify/devtools-types@11.5.2'
+  - '@intlify/message-compiler@11.5.2'
+  - '@intlify/shared@11.5.2'
+  - '@nuxtjs/sitemap@9.4.1'
+  - '@pinia/nuxt@1.0.4'
+  - '@tanstack/react-virtual@3.15.1'
+  - '@tanstack/virtual-core@3.21.1'
+  - '@tanstack/vue-virtual@3.14.1'
+  - '@vue/language-core@3.4.2'
+  - lucide-react@1.93.0
+  - pinia@4.1.1
+  - style-dictionary@5.8.1
+  - vue-i18n@11.5.2
+  - vue-tsc@3.4.2

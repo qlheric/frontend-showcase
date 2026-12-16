@@ -1,0 +1,195 @@
+{
+  "color": {
+    "bg": {
+      "$type": "color",
+      "canvas": { "$value": "{color.neutral.50}" },
+      "surface": { "$value": "{color.neutral.0}" },
+      "raised": { "$value": "{color.neutral.0}" },
+      "sunken": { "$value": "{color.neutral.100}" },
+      "overlay": { "$value": "rgba(13, 17, 26, 0.55)" },
+      "inverse": { "$value": "{color.neutral.900}" },
+      "brandSubtle": { "$value": "{color.brand.50}" },
+      "successSubtle": { "$value": "{color.success.50}" },
+      "warningSubtle": { "$value": "{color.warning.50}" },
+      "dangerSubtle": { "$value": "{color.danger.50}" },
+      "infoSubtle": { "$value": "{color.info.50}" }
+    },
+    "text": {
+      "$type": "color",
+      "primary": { "$value": "{color.neutral.900}" },
+      "secondary": { "$value": "{color.neutral.600}" },
+      "tertiary": { "$value": "{color.neutral.500}" },
+      "disabled": { "$value": "{color.neutral.400}" },
+      "inverse": { "$value": "{color.neutral.0}" },
+      "onBrand": { "$value": "{color.neutral.0}" },
+      "brand": { "$value": "{color.brand.600}" },
+      "success": { "$value": "{color.success.600}" },
+      "warning": { "$value": "{color.warning.600}" },
+      "danger": { "$value": "{color.danger.600}" },
+      "info": { "$value": "{color.info.600}" }
+    },
+    "border": {
+      "$type": "color",
+      "subtle": { "$value": "{color.neutral.200}" },
+      "default": { "$value": "{color.neutral.300}" },
+      "strong": { "$value": "{color.neutral.400}" },
+      "brand": { "$value": "{color.brand.500}" },
+      "danger": { "$value": "{color.danger.500}" },
+      "focus": { "$value": "{color.brand.500}" }
+    },
+    "action": {
+      "primary": {
+        "$type": "color",
+        "bg": { "$value": "{color.brand.600}" },
+        "bgHover": { "$value": "{color.brand.700}" },
+        "bgActive": { "$value": "{color.brand.800}" },
+        "text": { "$value": "{color.neutral.0}" },
+        "border": { "$value": "{color.brand.600}" }
+      },
+      "secondary": {
+        "$type": "color",
+        "bg": { "$value": "{color.neutral.0}" },
+        "bgHover": { "$value": "{color.neutral.100}" },
+        "bgActive": { "$value": "{color.neutral.200}" },
+        "text": { "$value": "{color.neutral.900}" },
+        "border": { "$value": "{color.neutral.300}" }
+      },
+      "ghost": {
+        "$type": "color",
+        "bg": { "$value": "transparent" },
+        "bgHover": { "$value": "{color.neutral.100}" },
+        "bgActive": { "$value": "{color.neutral.200}" },
+        "text": { "$value": "{color.neutral.700}" },
+        "border": { "$value": "transparent" }
+      },
+      "danger": {
+        "$type": "color",
+        "bg": { "$value": "{color.danger.600}" },
+        "bgHover": { "$value": "{color.danger.700}" },
+        "bgActive": { "$value": "{color.danger.700}" },
+        "text": { "$value": "{color.neutral.0}" },
+        "border": { "$value": "{color.danger.600}" }
+      }
+    },
+    "feedback": {
+      "success": {
+        "$type": "color",
+        "bg": { "$value": "{color.success.50}" },
+        "border": { "$value": "{color.success.300}" },
+        "text": { "$value": "{color.success.700}" }
+      },
+      "warning": {
+        "$type": "color",
+        "bg": { "$value": "{color.warning.50}" },
+        "border": { "$value": "{color.warning.300}" },
+        "text": { "$value": "{color.warning.700}" }
+      },
+      "danger": {
+        "$type": "color",
+        "bg": { "$value": "{color.danger.50}" },
+        "border": { "$value": "{color.danger.300}" },
+        "text": { "$value": "{color.danger.700}" }
+      },
+      "info": {
+        "$type": "color",
+        "bg": { "$value": "{color.info.50}" },
+        "border": { "$value": "{color.info.300}" },
+        "text": { "$value": "{color.info.700}" }
+      },
+      "brand": {
+        "$type": "color",
+        "bg": { "$value": "{color.brand.50}" },
+        "border": { "$value": "{color.brand.200}" },
+        "text": { "$value": "{color.brand.700}" }
+      }
+    },
+    "solid": {
+      "neutral": {
+        "$type": "color",
+        "bg": { "$value": "{color.neutral.800}" },
+        "text": { "$value": "{color.neutral.0}" }
+      },
+      "brand": {
+        "$type": "color",
+        "bg": { "$value": "{color.brand.600}" },
+        "text": { "$value": "{color.neutral.0}" }
+      },
+      "success": {
+        "$type": "color",
+        "bg": { "$value": "{color.success.600}" },
+        "text": { "$value": "{color.neutral.0}" }
+      },
+      "warning": {
+        "$type": "color",
+        "bg": { "$value": "{color.warning.700}" },
+        "text": { "$value": "{color.neutral.0}" }
+      },
+      "danger": {
+        "$type": "color",
+        "bg": { "$value": "{color.danger.600}" },
+        "text": { "$value": "{color.neutral.0}" }
+      },
+      "info": {
+        "$type": "color",
+        "bg": { "$value": "{color.info.600}" },
+        "text": { "$value": "{color.neutral.0}" }
+      }
+    },
+    "chart": {
+      "$type": "color",
+      "1": { "$value": "{color.brand.500}" },
+      "2": { "$value": "{color.info.500}" },
+      "3": { "$value": "{color.success.500}" },
+      "4": { "$value": "{color.warning.500}" },
+      "5": { "$value": "{color.danger.500}" },
+      "6": { "$value": "{color.brand.300}" },
+      "7": { "$value": "{color.info.300}" },
+      "8": { "$value": "{color.neutral.500}" }
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "sm": {
+      "$value": {
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 1, "unit": "px" },
+        "blur": { "value": 2, "unit": "px" },
+        "spread": { "value": 0, "unit": "px" },
+        "color": "rgba(16, 24, 40, 0.08)"
+      }
+    },
+    "md": {
+      "$value": {
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 4, "unit": "px" },
+        "blur": { "value": 12, "unit": "px" },
+        "spread": { "value": 0, "unit": "px" },
+        "color": "rgba(16, 24, 40, 0.12)"
+      }
+    },
+    "lg": {
+      "$value": {
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 12, "unit": "px" },
+        "blur": { "value": 28, "unit": "px" },
+        "spread": { "value": 0, "unit": "px" },
+        "color": "rgba(16, 24, 40, 0.16)"
+      }
+    },
+    "xl": {
+      "$value": {
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 24, "unit": "px" },
+        "blur": { "value": 56, "unit": "px" },
+        "spread": { "value": 0, "unit": "px" },
+        "color": "rgba(16, 24, 40, 0.24)"
+      }
+    }
+  },
+  "focus": {
+    "ring": { "$type": "color", "$value": "{color.brand.500}" },
+    "ringOffset": { "$type": "color", "$value": "{color.bg.canvas}" },
+    "width": { "$type": "dimension", "$value": { "value": 2, "unit": "px" } },
+    "offset": { "$type": "dimension", "$value": { "value": 2, "unit": "px" } }
+  }
+}

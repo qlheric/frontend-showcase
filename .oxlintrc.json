@@ -1,0 +1,20 @@
+{
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/.nuxt/**",
+    "**/.output/**",
+    "**/.nitro/**",
+    "**/coverage/**",
+    "**/storybook-static/**",
+    "**/playwright-report/**",
+    "**/test-results/**",
+    "**/*.d.ts"
+  ],
+  "rules": {
+    "no-debugger": "error",
+    "no-var": "error",
+    "eqeqeq": "warn",
+    "prefer-const": "warn"
+  }
+}
