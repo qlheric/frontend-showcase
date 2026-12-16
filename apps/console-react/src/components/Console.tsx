@@ -26,7 +26,7 @@ import { useTheme } from '@/hooks/useTheme';
 import { AlertFeed } from './AlertFeed';
 import { EventDialog } from './EventDialog';
 import { KpiStrip } from './KpiStrip';
-import { LiveTable, type RowDensity } from './LiveTable';
+import { LiveTable, type LiveTableHandle, type RowDensity } from './LiveTable';
 import { RegionChart } from './RegionChart';
 import { ScopeBar } from './ScopeBar';
 import { ServiceHealthChart } from './ServiceHealthChart';
@@ -61,6 +61,7 @@ export function Console() {
   const [metric, setMetric] = useState<ChartMetric>('throughput');
   const [selectedEvent, setSelectedEvent] = useState<StreamEvent | null>(null);
   const [announcement, setAnnouncement] = useState('');
+  const tableRef = useRef<LiveTableHandle | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -185,6 +186,9 @@ export function Console() {
 
   const openEvent = useCallback((event: StreamEvent) => setSelectedEvent(event), []);
   const closeEvent = useCallback(() => setSelectedEvent(null), []);
+  const restoreGridFocus = useCallback(() => {
+    tableRef.current?.focusGrid();
+  }, []);
   const pinFrame = useCallback((frameSeq: number) => {
     dispatchTimeline({ type: 'pin', seq: frameSeq });
   }, []);
@@ -301,6 +305,7 @@ export function Console() {
             <RegionChart bars={regionBars} selection={selection} onToggleRegion={toggleRegion} />
             <ServiceHealthChart bars={serviceBars} onToggleService={toggleService} />
             <LiveTable
+              ref={tableRef}
               events={tableEvents}
               density={density}
               paused={!cursor.isLive}
@@ -347,6 +352,7 @@ export function Console() {
         onFilterRegion={filterRegionAndClose}
         onPinFrame={pinFrame}
         onOpenRelated={openEvent}
+        onRestoreFocus={restoreGridFocus}
       />
     </div>
   );

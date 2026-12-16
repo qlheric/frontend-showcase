@@ -19,12 +19,19 @@ export interface EventDialogProps {
   onFilterRegion: (id: string) => void;
   onPinFrame: (seq: number) => void;
   onOpenRelated: (event: StreamEvent) => void;
+  /**
+   * Called when the dialog closes so the opener can reclaim focus. Radix's
+   * modal dialog only restores focus to a `Dialog.Trigger`, and this dialog is
+   * opened programmatically from the event grid (no trigger).
+   */
+  onRestoreFocus?: () => void;
 }
 
 /**
- * Event drill-down on a Radix Dialog + Tabs. Focus trapping, Escape to close
- * and focus restoration are handled by Radix; the runbook tab fetches from the
- * mock API and falls back to the bundled catalog when the worker is absent.
+ * Event drill-down on a Radix Dialog + Tabs. Focus trapping and Escape to
+ * close are handled by Radix; `onRestoreFocus` returns focus to the event grid
+ * on close. The runbook tab fetches from the mock API and falls back to the
+ * bundled catalog when the worker is absent.
  */
 export function EventDialog(props: EventDialogProps) {
   const { event, onClose } = props;
@@ -54,6 +61,7 @@ function EventDialogContent({
   onFilterRegion,
   onPinFrame,
   onOpenRelated,
+  onRestoreFocus,
 }: EventDialogProps & { event: StreamEvent }) {
   const [runbook, setRunbook] = useState<Runbook | null>(null);
   const [runbookState, setRunbookState] = useState<'loading' | 'ready' | 'error'>('loading');
@@ -80,7 +88,17 @@ function EventDialogContent({
   }, [event.service]);
 
   return (
-    <Dialog.Content className="dialog__content" aria-describedby="event-dialog-desc">
+    <Dialog.Content
+      className="dialog__content"
+      aria-describedby="event-dialog-desc"
+      onCloseAutoFocus={(focusEvent) => {
+        // Suppress Radix's default close-focus handler (it only focuses the
+        // `Dialog.Trigger`, which this programmatic dialog does not have) and
+        // hand focus back to the event grid so keyboard navigation continues.
+        focusEvent.preventDefault();
+        onRestoreFocus?.();
+      }}
+    >
       <header className="dialog__head">
         <div className="dialog__heading">
           <p className="dialog__eyebrow mono">

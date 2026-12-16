@@ -16,7 +16,7 @@ Project B of the frontend showcase monorepo: a **real-time data command center**
 | 6 | **Live table / detail panel** — `@tanstack/react-virtual` event grid with roving `aria-activedescendant`, Arrow/Home/End/PageUp/PageDown, Enter/Space to open a Radix Dialog drill-down with event details, mock-API runbook, related events, and "screen / pin" actions | `src/components/LiveTable.tsx`, `src/components/EventDialog.tsx`, `src/domain/navigation.ts` |
 | 7 | **Mock API & data** — deterministic seeded generator (mulberry32 + FNV-1a); MSW 3 service worker answers `GET /api/bootstrap` and `GET /api/runbooks/:service`; the client falls back to the identical bundled payloads if the worker is unavailable. No runtime network, no CDN assets | `src/api/handlers.ts`, `src/api/browser.ts`, `src/api/client.ts`, `src/api/payload.ts`, `public/mockServiceWorker.js` |
 | 8 | **Accessibility & theming** — dark-first tokens, light theme via `data-theme="light"` toggle on `<html>`, focus-visible rings, Radix Dialog/Tabs/Tooltip, `role="status" aria-live="polite"` announcer limited to mode changes and warning/critical alerts (per-frame updates never touch it), axe-core assertions in component tests | `src/hooks/useTheme.ts`, `src/components/Console.tsx`, `src/domain/alerts.ts`, `src/test/axe.ts` |
-| 9 | **Quality** — 132 unit/component tests in 18 files (Vitest + Testing Library + user-event + jest-dom + axe-core), Playwright config + E2E specs delivered unexecuted (no browsers installed) | `src/**/*.spec.{ts,tsx}`, `playwright.config.ts`, `e2e/` |
+| 9 | **Quality** — 135 unit/component tests in 19 files (Vitest + Testing Library + user-event + jest-dom + axe-core); 8 Playwright E2E tests (7 desktop flows + 1 wall-layout check) running against the real app in Chromium | `src/**/*.spec.{ts,tsx}`, `playwright.config.ts`, `e2e/` |
 
 ## Architecture
 
@@ -81,10 +81,10 @@ pnpm -C "G:\MIniMax code-work\frontend-showcase" --filter @showcase/console-reac
 pnpm -C "G:\MIniMax code-work\frontend-showcase" --filter @showcase/console-react run test       # vitest run (happy-dom)
 pnpm -C "G:\MIniMax code-work\frontend-showcase" --filter @showcase/console-react run build      # tsc --noEmit && vite build
 pnpm -C "G:\MIniMax code-work\frontend-showcase" --filter @showcase/console-react run preview    # vite preview on http://localhost:4174
-pnpm -C "G:\MIniMax code-work\frontend-showcase" --filter @showcase/console-react run test:e2e   # Playwright (browsers not installed here)
+pnpm -C "G:\MIniMax code-work\frontend-showcase" --filter @showcase/console-react run test:e2e   # Playwright + Chromium against the real app
 ```
 
-E2E notes: `playwright.config.ts` starts the dev server (`webServer`) and defines two projects — `chromium-desktop` (1440×900) and `chromium-wall` (2560×1440, runs `e2e/wall.spec.ts`). Browsers are **not** installed in this workspace and were intentionally not installed, so `test:e2e` is delivered unverified. To run: `pnpm --filter @showcase/console-react exec playwright install chromium` then `test:e2e`.
+E2E notes: `playwright.config.ts` starts its own dev server (`webServer`: `pnpm exec vite --port <E2E_PORT> --strictPort`) and defines two projects — `chromium-desktop` (1440×900, runs `e2e/console.spec.ts`, 7 flows) and `chromium-wall` (2560×1440, runs `e2e/wall.spec.ts`, 1 layout check). The server listens on `E2E_PORT` (default 5274) and `reuseExistingServer: false`, so an unrelated process on another port (e.g. 5174) can never be silently reused. Browsers are installed locally; if a download is ever needed use `pnpm --filter @showcase/console-react exec playwright install chromium` with `PLAYWRIGHT_DOWNLOAD_HOST=https://npmmirror.com/mirrors/playwright`.
 
 ## Keyboard & accessibility map
 

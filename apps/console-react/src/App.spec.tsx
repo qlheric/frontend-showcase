@@ -129,6 +129,26 @@ describe('App integration (fake Worker)', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   });
 
+  it('returns focus to the event grid after the drill-down dialog closes', async () => {
+    const user = userEvent.setup();
+    await bootConsole();
+
+    const grid = screen.getByRole('grid', { name: '实时事件流' });
+    grid.focus();
+    await user.keyboard('{ArrowDown}');
+    expect(grid.getAttribute('aria-activedescendant')).toMatch(/^event-row-\d+$/);
+
+    await user.keyboard('{Enter}');
+    const dialog = await screen.findByRole('dialog');
+    await waitFor(() => expect(dialog.contains(document.activeElement)).toBe(true));
+
+    // Radix only restores focus to a Dialog.Trigger; this dialog is opened
+    // programmatically, so the console must hand focus back to the grid.
+    await user.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    await waitFor(() => expect(grid).toHaveFocus());
+  });
+
   it('surfaces worker errors without crashing the console', async () => {
     render(<App />);
     await screen.findByRole('heading', { level: 1, name: /PULSE/ });

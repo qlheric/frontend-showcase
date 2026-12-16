@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { KeyboardEvent } from 'react';
+import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
+import type { KeyboardEvent, Ref } from 'react';
 import { observeElementRect, useVirtualizer } from '@tanstack/react-virtual';
 import { Inbox } from 'lucide-react';
 import { regionShort, serviceColorIndex, serviceName } from '@/domain/catalog';
@@ -27,6 +27,11 @@ const COLUMNS: ReadonlyArray<{ key: string; label: string; className: string }> 
   { key: 'bytes', label: '大小', className: 'col col--bytes' },
 ];
 
+export interface LiveTableHandle {
+  /** Return DOM focus to the grid so keyboard navigation can continue. */
+  focusGrid: () => void;
+}
+
 export interface LiveTableProps {
   /** Newest-first events, already filtered by selection + replay cursor. */
   events: readonly StreamEvent[];
@@ -35,6 +40,7 @@ export interface LiveTableProps {
   hasFilter: boolean;
   onOpenEvent: (event: StreamEvent) => void;
   onClearFilter: () => void;
+  ref?: Ref<LiveTableHandle>;
 }
 
 /**
@@ -49,11 +55,23 @@ export function LiveTable({
   hasFilter,
   onOpenEvent,
   onClearFilter,
+  ref,
 }: LiveTableProps) {
   const rowHeight = ROW_HEIGHT[density];
   const gridRef = useRef<HTMLDivElement | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const [activeId, setActiveId] = useState<number | null>(null);
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      focusGrid: () => {
+        const grid = gridRef.current;
+        if (grid && grid.isConnected) grid.focus({ preventScroll: true });
+      },
+    }),
+    [],
+  );
 
   const activeIndex = useMemo(
     () => (activeId === null ? -1 : events.findIndex((event) => event.id === activeId)),

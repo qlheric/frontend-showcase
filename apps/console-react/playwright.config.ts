@@ -1,9 +1,19 @@
 import { defineConfig, devices } from '@playwright/test';
 
 /**
- * E2E configuration. Browsers are NOT installed in this workspace, so the
- * specs are delivered unexecuted (`playwright install` then `pnpm test:e2e`).
+ * E2E configuration.
+ *
+ * Browsers: `pnpm exec playwright install chromium` (set
+ * `PLAYWRIGHT_DOWNLOAD_HOST=https://npmmirror.com/mirrors/playwright` when the
+ * default CDN is unreachable).
+ *
+ * The suite starts its own dev server on `E2E_PORT` (default 5274) and never
+ * reuses an already-listening server: reusing a foreign process on the port
+ * silently tests the wrong application instead of failing.
  */
+const PORT = Number(process.env.E2E_PORT ?? 5274);
+const baseURL = `http://localhost:${PORT}`;
+
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
@@ -13,7 +23,7 @@ export default defineConfig({
   timeout: 60_000,
   expect: { timeout: 10_000 },
   use: {
-    baseURL: 'http://localhost:5174',
+    baseURL,
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'off',
@@ -37,9 +47,11 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'pnpm run dev',
-    url: 'http://localhost:5174',
-    reuseExistingServer: !process.env.CI,
+    // `pnpm exec vite` (not `pnpm run dev -- …`): pnpm forwards the `--`
+    // separator to Vite as a positional argument and the flags are ignored.
+    command: `pnpm exec vite --port ${PORT} --strictPort`,
+    url: baseURL,
+    reuseExistingServer: false,
     timeout: 120_000,
   },
 });

@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
 
 /**
- * Main-flow E2E specs for the Pulse console.
- *
- * Written against the real app (MSW + Web Worker + ECharts) and delivered
- * unexecuted in this workspace because Playwright browsers are not installed.
+ * Main-flow E2E specs for the Pulse console, run against the real app
+ * (MSW + Web Worker + ECharts) in Chromium via
+ * `pnpm --filter @showcase/console-react run test:e2e`. Playwright starts its
+ * own dev server on `E2E_PORT` (default 5274) and never reuses an existing one.
  */
 
 const KPI_THROUGHPUT = '[data-kpi="throughput"] .kpi__value';
@@ -47,7 +47,15 @@ test.describe('Pulse console', () => {
 
   test('pauses live streaming, scrubs the timeline and returns to live', async ({ page }) => {
     const slider = page.getByRole('slider', { name: SLIDER });
+    // Precondition: the slider is disabled with max=0 until the worker has
+    // emitted frames, so wait for a scrubbable buffer before reading the
+    // starting position (otherwise the cursor is pinned at 0 and ArrowLeft is
+    // clamped at the slider minimum).
+    await expect
+      .poll(async () => Number(await slider.getAttribute('max')), { timeout: 15_000 })
+      .toBeGreaterThanOrEqual(8);
     const initialValue = Number(await slider.inputValue());
+    expect(initialValue).toBeGreaterThan(0);
 
     await page.getByRole('button', { name: '暂停实时流' }).click();
     await expect(page.locator(LIVE_PILL)).toContainText('REPLAY');
@@ -70,9 +78,16 @@ test.describe('Pulse console', () => {
     await page.getByRole('button', { name: '回到实时' }).click();
     await expect(page.locator(LIVE_PILL)).toContainText('LIVE');
     await expect(page.locator('.timeline__status')).toContainText('实时跟随');
-    await expect.poll(async () => Number(await slider.inputValue())).toBe(
-      Number(await slider.getAttribute('max')),
-    );
+    // Live mode tracks the newest frame. `value` and `max` are read atomically
+    // in one page evaluation because `max` keeps growing while the poll runs.
+    await expect
+      .poll(async () =>
+        slider.evaluate((node) => {
+          const input = node as HTMLInputElement;
+          return Number(input.value) === Number(input.max);
+        }),
+      )
+      .toBe(true);
   });
 
   test('cross-filters with the scope bar and clears with Escape', async ({ page }) => {
