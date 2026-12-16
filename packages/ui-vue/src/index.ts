@@ -24,6 +24,8 @@ export * from './types';
 export { useFieldContext, provideField, fieldContextKey } from './composables/field';
 export type { FieldContext } from './composables/field';
 export { useToast, addToast, dismissToast, clearToasts, pauseToast, resumeToast } from './composables/toast';
+export { uiLabels, defaultUiLabels, setUiLabels, resetUiLabels } from './labels';
+export type { UiLabels } from './labels';
 
 export {
   Avatar as UiAvatar,

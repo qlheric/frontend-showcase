@@ -29,6 +29,18 @@ import { UiButton, UiField, UiInput } from '@showcase/ui-vue';
 
 Composables: `useFieldContext` / `provideField` (field association) and the toast queue (`useToast`, `addToast`, `dismissToast`, `clearToasts`, `pauseToast`, `resumeToast`).
 
+## Localization
+
+Strings the library owns — command palette keyboard hints, toast / dialog accessible labels, and the prop fallbacks for `placeholder`, `emptyText` and `ariaLabel` — ship with Chinese defaults and can be replaced per application:
+
+```ts
+import { setUiLabels, resetUiLabels, uiLabels } from '@showcase/ui-vue';
+
+setUiLabels({ toastRegion: 'Notifications', commandHintClose: 'Close' });
+```
+
+`uiLabels` is reactive, so components that are already mounted follow a locale change on the next render; call `setUiLabels()` again whenever the app locale changes. Explicit props always win over the label store, and `resetUiLabels()` restores the defaults (useful in tests).
+
 ## Accessibility contract
 
 Every component ships with an axe-based check in its spec (`src/test/a11y.ts`, serious/critical violations must be zero; `color-contrast` is skipped because happy-dom does not compute layout colors).

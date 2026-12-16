@@ -13,6 +13,7 @@ import {
   SelectViewport,
 } from 'reka-ui';
 import { useFieldContext } from '../composables/field';
+import { uiLabels } from '../labels';
 import type { SelectOption, Size } from '../types';
 
 const props = withDefaults(
@@ -30,7 +31,7 @@ const props = withDefaults(
     ariaLabelledby?: string;
     ariaDescribedby?: string;
   }>(),
-  { size: 'md', disabled: false, invalid: false, placeholder: '请选择' },
+  { size: 'md', disabled: false, invalid: false },
 );
 
 const emit = defineEmits<{ 'update:modelValue': [value: string] }>();
@@ -49,7 +50,8 @@ const isInvalid = computed(() => props.invalid || field?.invalid.value || false)
 const selectedOption = computed(() =>
   props.options.find((option) => option.value === props.modelValue),
 );
-const displayLabel = computed(() => selectedOption.value?.label ?? props.placeholder);
+const resolvedPlaceholder = computed(() => props.placeholder ?? uiLabels.selectPlaceholder);
+const displayLabel = computed(() => selectedOption.value?.label ?? resolvedPlaceholder.value);
 
 function onUpdate(value: unknown) {
   if (value === undefined || value === null) return;
@@ -74,7 +76,7 @@ function onUpdate(value: unknown) {
       :aria-describedby="describedBy"
       :aria-invalid="isInvalid || undefined"
     >
-      <SelectValue :placeholder="placeholder" class="ui-select__value">
+      <SelectValue :placeholder="resolvedPlaceholder" class="ui-select__value">
         <template #default>
           <span :class="{ 'is-placeholder': !selectedOption }">{{ displayLabel }}</span>
         </template>

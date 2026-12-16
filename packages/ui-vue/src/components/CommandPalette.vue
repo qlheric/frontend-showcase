@@ -1,18 +1,20 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, watch } from 'vue';
 import { DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle, VisuallyHidden } from 'reka-ui';
+import { uiLabels } from '../labels';
 import type { CommandItem } from '../types';
 
-const props = withDefaults(
-  defineProps<{
-    open: boolean;
-    items: CommandItem[];
-    placeholder?: string;
-    emptyText?: string;
-    ariaLabel?: string;
-  }>(),
-  { placeholder: '搜索命令…', emptyText: '没有匹配的命令', ariaLabel: '命令面板' },
-);
+const props = defineProps<{
+  open: boolean;
+  items: CommandItem[];
+  placeholder?: string;
+  emptyText?: string;
+  ariaLabel?: string;
+}>();
+
+const placeholder = computed(() => props.placeholder ?? uiLabels.commandPlaceholder);
+const emptyText = computed(() => props.emptyText ?? uiLabels.commandEmpty);
+const ariaLabel = computed(() => props.ariaLabel ?? uiLabels.commandAriaLabel);
 
 const emit = defineEmits<{
   'update:open': [value: boolean];
@@ -134,7 +136,7 @@ function setOptionRef(el: unknown, index: number) {
       <DialogOverlay class="ui-command__overlay" />
       <DialogContent class="ui-command__content" :aria-describedby="undefined">
         <VisuallyHidden>
-          <DialogTitle>{{ props.ariaLabel }}</DialogTitle>
+          <DialogTitle>{{ ariaLabel }}</DialogTitle>
         </VisuallyHidden>
 
         <div class="ui-command__search">
@@ -149,13 +151,13 @@ function setOptionRef(el: unknown, index: number) {
             aria-expanded="true"
             :aria-controls="listId"
             :aria-activedescendant="activeId"
-            :aria-label="props.ariaLabel"
-            :placeholder="props.placeholder"
+            :aria-label="ariaLabel"
+            :placeholder="placeholder"
             @keydown="onKeydown"
           />
         </div>
 
-        <div :id="listId" class="ui-command__list" role="listbox" :aria-label="props.ariaLabel">
+        <div :id="listId" class="ui-command__list" role="listbox" :aria-label="ariaLabel">
           <template v-for="row in rows" :key="row.key">
             <p v-if="row.kind === 'group'" class="ui-command__group">{{ row.label }}</p>
             <div
@@ -181,13 +183,13 @@ function setOptionRef(el: unknown, index: number) {
             </div>
           </template>
 
-          <p v-if="rows.length === 0" class="ui-command__empty">{{ props.emptyText }}</p>
+          <p v-if="rows.length === 0" class="ui-command__empty">{{ emptyText }}</p>
         </div>
 
         <footer class="ui-command__footer" aria-hidden="true">
-          <span><kbd>↑</kbd><kbd>↓</kbd> 移动</span>
-          <span><kbd>Enter</kbd> 选择</span>
-          <span><kbd>Esc</kbd> 关闭</span>
+          <span><kbd>↑</kbd><kbd>↓</kbd> {{ uiLabels.commandHintMove }}</span>
+          <span><kbd>Enter</kbd> {{ uiLabels.commandHintSelect }}</span>
+          <span><kbd>Esc</kbd> {{ uiLabels.commandHintClose }}</span>
         </footer>
       </DialogContent>
     </DialogPortal>

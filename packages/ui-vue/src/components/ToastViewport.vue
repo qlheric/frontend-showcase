@@ -1,12 +1,18 @@
 <script setup lang="ts">
 import { useToast } from '../composables/toast';
+import { uiLabels } from '../labels';
 
 const { toasts, dismiss, pause, resume } = useToast();
 </script>
 
 <template>
   <Teleport to="body">
-    <div class="ui-toast__viewport" role="region" aria-label="通知" aria-live="polite">
+    <div
+      class="ui-toast__viewport"
+      role="region"
+      :aria-label="uiLabels.toastRegion"
+      aria-live="polite"
+    >
       <TransitionGroup name="ui-toast">
         <div
           v-for="toast in toasts"
@@ -37,7 +43,7 @@ const { toasts, dismiss, pause, resume } = useToast();
               v-if="toast.dismissible"
               type="button"
               class="ui-toast__close"
-              aria-label="关闭通知"
+              :aria-label="uiLabels.toastClose"
               @click="dismiss(toast.id)"
             >
               <span aria-hidden="true">✕</span>

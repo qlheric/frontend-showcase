@@ -10,6 +10,7 @@ import {
   DialogTitle,
   VisuallyHidden,
 } from 'reka-ui';
+import { uiLabels } from '../labels';
 
 const props = withDefaults(
   defineProps<{
@@ -29,7 +30,6 @@ const props = withDefaults(
     size: 'md',
     closeOnOverlayClick: true,
     showClose: true,
-    ariaLabel: '对话框',
   },
 );
 
@@ -37,6 +37,7 @@ const emit = defineEmits<{ 'update:open': [value: boolean] }>();
 
 const slots = useSlots();
 const hasDescription = computed(() => Boolean(props.description || slots.description));
+const resolvedAriaLabel = computed(() => props.ariaLabel ?? uiLabels.dialogAriaLabel);
 
 // Reka always generates a description id and points `aria-describedby` at it,
 // which warns when no `DialogDescription` is rendered. Opt out explicitly when
@@ -70,14 +71,14 @@ function onPointerDownOutside(event: Event) {
             <slot name="title">{{ title }}</slot>
           </DialogTitle>
           <VisuallyHidden v-else>
-            <DialogTitle>{{ ariaLabel }}</DialogTitle>
+            <DialogTitle>{{ resolvedAriaLabel }}</DialogTitle>
           </VisuallyHidden>
 
           <DialogDescription v-if="description || $slots.description" class="ui-dialog__description">
             <slot name="description">{{ description }}</slot>
           </DialogDescription>
 
-          <DialogClose v-if="showClose" class="ui-dialog__close" aria-label="关闭">
+          <DialogClose v-if="showClose" class="ui-dialog__close" :aria-label="uiLabels.dialogClose">
             <span aria-hidden="true">✕</span>
           </DialogClose>
         </header>

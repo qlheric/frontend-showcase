@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { TabsContent, TabsList, TabsRoot, TabsTrigger } from 'reka-ui';
+import { uiLabels } from '../labels';
 import type { TabItem } from '../types';
 
 const props = withDefaults(
@@ -10,7 +11,7 @@ const props = withDefaults(
     orientation?: 'horizontal' | 'vertical';
     ariaLabel?: string;
   }>(),
-  { orientation: 'horizontal', ariaLabel: '标签页' },
+  { orientation: 'horizontal' },
 );
 
 const emit = defineEmits<{ 'update:modelValue': [value: string] }>();
@@ -30,7 +31,7 @@ function onUpdate(value: unknown) {
     :orientation="props.orientation"
     @update:model-value="onUpdate"
   >
-    <TabsList class="ui-tabs__list" :aria-label="props.ariaLabel">
+    <TabsList class="ui-tabs__list" :aria-label="props.ariaLabel ?? uiLabels.tabsAriaLabel">
       <TabsTrigger
         v-for="item in props.items"
         :key="item.value"
