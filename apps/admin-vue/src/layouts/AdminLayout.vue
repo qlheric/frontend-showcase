@@ -139,11 +139,10 @@ watch(
         >
           <span class="mock-chip__dot" aria-hidden="true" />
           <span class="mock-chip__text">
-            <span class="mock-chip__title">{{ t('nav.mockStatus') }}</span>
-            <span class="mock-chip__meta">{{ t('nav.mockLatency', { ms: mock.latencyMs }) }}</span>
+            <span class="mock-chip__title">Sandbox</span>
+            <span class="mock-chip__meta mono">{{ mock.latencyMs }}ms</span>
           </span>
         </button>
-        <p class="app-sidebar__note">{{ t('shell.footerNote') }}</p>
       </div>
     </aside>
 
@@ -233,7 +232,10 @@ watch(
   display: grid;
   grid-template-columns: var(--layout-sidebar-width) minmax(0, 1fr);
   height: 100dvh;
-  background-color: var(--color-bg-canvas);
+  background:
+    radial-gradient(56% 52% at 88% 4%, color-mix(in srgb, var(--color-brand-500) 14%, transparent), transparent 72%),
+    radial-gradient(48% 48% at 14% 96%, color-mix(in srgb, var(--color-chart-2) 12%, transparent), transparent 74%),
+    var(--color-bg-canvas);
   color: var(--color-text-primary);
   transition: grid-template-columns var(--motion-duration-normal) var(--motion-easing-emphasized);
 }
@@ -396,11 +398,11 @@ watch(
   align-items: center;
   gap: var(--space-2);
   width: 100%;
-  padding: var(--space-2);
+  padding: 6px 10px;
   border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-md);
-  background-color: var(--color-bg-raised);
-  color: var(--color-text-primary);
+  border-radius: var(--radius-full);
+  background-color: color-mix(in srgb, var(--color-bg-raised) 64%, transparent);
+  color: var(--color-text-secondary);
   text-align: left;
   cursor: pointer;
   transition:
@@ -409,25 +411,27 @@ watch(
 }
 
 .mock-chip:hover {
-  border-color: var(--color-border-default);
-  background-color: var(--color-action-secondary-bg-hover);
+  border-color: var(--color-border-brand);
+  background-color: var(--color-bg-raised);
+  color: var(--color-text-primary);
 }
 
 .mock-chip__dot {
   flex: 0 0 auto;
-  width: 8px;
-  height: 8px;
-  margin-inline: 3px;
+  width: 7px;
+  height: 7px;
   border-radius: var(--radius-full);
-  background-color: var(--color-success-500);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-success-500) 22%, transparent);
+  background-color: var(--color-brand-400);
+  box-shadow: 0 0 8px var(--color-brand-400);
 }
 
 .mock-chip__text {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 1 1 auto;
   min-width: 0;
-  line-height: 1.3;
 }
 
 .mock-chip__title {

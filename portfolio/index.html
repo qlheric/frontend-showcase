@@ -1,318 +1,403 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light" data-accent="aurora">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="dark light" />
-    <title>Frontend Showcase · 三种技术栈的前端作品集</title>
+    <meta name="color-scheme" content="light dark" />
+    <title>Lihang Qin · Frontend Architecture & 3D Interactive Showcase</title>
     <meta
       name="description"
-      content="一个 pnpm 单仓里的三个可展示前端项目（Vue 3.5 SPA、React 19 指挥舱、Nuxt 4 SSR Agent 工作台），共享一套 DTCG 设计令牌与 Vue 组件库。"
+      content="秦莉杭前端工程与 3D 交互作品集：pnpm Monorepo 三技术栈（Nuxt 4 SSR AI Agent 工作台、React 19 3D 实时数据指挥舱、Vue 3.5 企业运营中后台），共享 DTCG 设计令牌与组件库。"
     />
     <link rel="stylesheet" href="../packages/tokens/dist/tokens.css" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <a class="skip-link" href="#projects">跳到项目列表</a>
+    <a class="skip-link" href="#stage">跳到交互展台</a>
 
-    <header class="site-header">
-      <div class="site-header__inner">
-        <span class="brand">
-          <span class="brand__mark" aria-hidden="true">◆</span>
-          <span class="brand__name">Frontend Showcase</span>
-        </span>
+    <div class="ambient" aria-hidden="true">
+      <div class="ambient__orb ambient__orb--a"></div>
+      <div class="ambient__orb ambient__orb--b"></div>
+      <div class="ambient__grid"></div>
+    </div>
 
-        <nav class="site-nav" aria-label="主导航">
-          <a href="#projects">项目</a>
-          <a href="#design-system">设计系统</a>
-          <a href="#engineering">工程实践</a>
-          <a href="#run">运行</a>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a href="#top" class="brand">
+          <span class="brand__gem" aria-hidden="true"></span>
+          <span class="brand__copy">
+            <span class="brand__name">LIHANG.LAB</span>
+            <span class="brand__sub">Frontend &amp; AI Engineering</span>
+          </span>
+        </a>
+
+        <nav class="dock-nav" aria-label="主导航">
+          <a href="#stage" class="dock-nav__link">空间展台</a>
+          <a href="#projects" class="dock-nav__link">三栈矩阵</a>
+          <a href="#tokens" class="dock-nav__link">令牌引擎</a>
+          <a href="#engineering" class="dock-nav__link">工程护栏</a>
+          <a href="#run" class="dock-nav__link">快速启动</a>
         </nav>
 
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
-          <span class="theme-toggle__label">切换主题</span>
-        </button>
+        <div class="topbar__controls">
+          <div class="accent-pills" role="group" aria-label="实时切换设计令牌皮肤">
+            <button type="button" class="accent-pill is-active" data-set-skin="aurora" title="极光陶瓷白">极光白</button>
+            <button type="button" class="accent-pill" data-set-skin="obsidian" title="深空曜石">深空黑</button>
+            <button type="button" class="accent-pill" data-set-skin="forge" title="熔炉激光橙">激光橙</button>
+            <button type="button" class="accent-pill" data-set-skin="pulse" title="航天雷达青">雷达青</button>
+          </div>
+          <a
+            href="https://github.com/qlheric"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="gh-btn"
+          >
+            GitHub ↗
+          </a>
+        </div>
       </div>
     </header>
 
-    <main>
-      <section class="hero">
-        <p class="hero__eyebrow">pnpm workspace · 单仓三应用</p>
-        <h1 class="hero__title">三种技术栈，三种工程范式</h1>
-        <p class="hero__lead">
-          三个可独立演示的前端项目，共享同一套设计令牌与组件库：企业级运营中后台、实时数据指挥舱、SSR
-          AI Agent 工作台。每一套都用各自生态里最合适的工具把「难的部分」做对——十万行虚拟滚动、Web
-          Worker 事件流、SSE 流式对话与工具调用可视化。
-        </p>
-        <ul class="chip-row" aria-label="技术栈">
-          <li class="chip">Vue 3.5 SPA</li>
-          <li class="chip">React 19 SPA</li>
-          <li class="chip">Nuxt 4 SSR</li>
-          <li class="chip">DTCG Design Tokens</li>
-          <li class="chip">Reka UI</li>
-          <li class="chip">Playwright E2E</li>
-        </ul>
-      </section>
-
-      <section id="projects" class="section">
-        <header class="section__head">
-          <h2 class="section__title">项目</h2>
-          <p class="section__desc">每个项目都可以单独启动、单独构建、单独测试。</p>
-        </header>
-
-        <div class="project-grid">
-          <article class="project">
-            <figure class="project__media">
-              <img
-                src="./assets/admin-dashboard.png"
-                alt="运营中后台仪表盘截图"
-                loading="lazy"
-                width="1440"
-                height="900"
-              />
-            </figure>
-            <div class="project__body">
-              <p class="project__tag">项目 A · Vue 3.5 SPA</p>
-              <h3 class="project__title">Ops Console · 运营中后台</h3>
-              <p class="project__lead">
-                面向运营团队的企业级中后台：数据密集、权限细碎、表单多变。
-              </p>
-              <ul class="project__points">
-                <li>10 万行虚拟滚动表格：排序、列筛选、列显隐、跨虚拟集全选、键盘导航</li>
-                <li>schema 驱动审批表单：字段、校验、条件联动、分组由 JSON 声明</li>
-                <li>按钮级权限：角色切换即时改变可用动作，禁用态带原因提示</li>
-                <li>命令面板（⌘K）、中英双语 i18n、深浅色主题</li>
-              </ul>
-              <ul class="chip-row chip-row--tight">
-                <li class="chip chip--subtle">Vue 3.5</li>
-                <li class="chip chip--subtle">Pinia</li>
-                <li class="chip chip--subtle">vue-router</li>
-                <li class="chip chip--subtle">TanStack Table / Virtual</li>
-                <li class="chip chip--subtle">ECharts</li>
-                <li class="chip chip--subtle">vue-i18n</li>
-                <li class="chip chip--subtle">MSW</li>
-              </ul>
-              <p class="project__cmd"><code>pnpm run dev:admin</code> → http://localhost:5173</p>
-            </div>
-          </article>
-
-          <article class="project">
-            <figure class="project__media">
-              <img
-                src="./assets/console-live.png"
-                alt="实时数据指挥舱截图"
-                loading="lazy"
-                width="1440"
-                height="900"
-              />
-            </figure>
-            <div class="project__body">
-              <p class="project__tag">项目 B · React 19 SPA</p>
-              <h3 class="project__title">Pulse · 实时数据指挥舱</h3>
-              <p class="project__lead">
-                高频事件流驱动的监控指挥舱：既要实时，又要能回放，还要在大屏上站得住。
-              </p>
-              <ul class="project__points">
-                <li>Web Worker 事件流：生成与聚合都在 worker，主线程只订阅渲染</li>
-                <li>时间轴回放：暂停固定光标、后台持续缓冲、随时回到实时边缘</li>
-                <li>图表交叉筛选：三视图联动，KPI 与告警流同步收敛</li>
-                <li>Container Query 适配到 2560×1440 大屏，motion 负责状态过渡</li>
-              </ul>
-              <ul class="chip-row chip-row--tight">
-                <li class="chip chip--subtle">React 19</li>
-                <li class="chip chip--subtle">TypeScript 7</li>
-                <li class="chip chip--subtle">Vite 8</li>
-                <li class="chip chip--subtle">ECharts</li>
-                <li class="chip chip--subtle">motion</li>
-                <li class="chip chip--subtle">Radix</li>
-                <li class="chip chip--subtle">MSW</li>
-              </ul>
-              <p class="project__cmd"><code>pnpm run dev:console</code> → http://localhost:5174</p>
-            </div>
-          </article>
-
-          <article class="project">
-            <figure class="project__media">
-              <img
-                src="./assets/agent-chat.png"
-                alt="AI Agent 工作台对话截图"
-                loading="lazy"
-                width="1440"
-                height="900"
-              />
-            </figure>
-            <div class="project__body">
-              <p class="project__tag">项目 C · Nuxt 4 SSR</p>
-              <h3 class="project__title">Forge · AI Agent 工作台</h3>
-              <p class="project__lead">
-                既要 SEO 友好的落地页，也要能扛住流式对话与工作流编排的工作台。
-              </p>
-              <ul class="project__points">
-                <li>SSR + SEO：服务端渲染、canonical / OG、JSON-LD、sitemap、robots</li>
-                <li>Nitro BFF 流式对话：SSE 逐 token 推送，工具调用过程可视化</li>
-                <li>Markdown 全链路消毒（DOMPurify）+ Shiki 代码高亮</li>
-                <li>工作流画布：节点编排、条件分支、模拟运行与逐步状态</li>
-              </ul>
-              <ul class="chip-row chip-row--tight">
-                <li class="chip chip--subtle">Nuxt 4</li>
-                <li class="chip chip--subtle">Nitro</li>
-                <li class="chip chip--subtle">SSE</li>
-                <li class="chip chip--subtle">@xyflow/vue</li>
-                <li class="chip chip--subtle">markdown-it</li>
-                <li class="chip chip--subtle">DOMPurify</li>
-                <li class="chip chip--subtle">Shiki</li>
-              </ul>
-              <p class="project__cmd"><code>pnpm run dev:agent</code> → http://localhost:3000</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="design-system" class="section">
-        <header class="section__head">
-          <h2 class="section__title">设计系统</h2>
-          <p class="section__desc">
-            一套 DTCG 2025.10 令牌 → CSS 变量 → 组件库，三个应用共用，视觉不靠约定靠编译产物。
+    <main id="top">
+      <!-- Hero with Interactive 3D Architecture Orbit -->
+      <section class="hero wrap">
+        <div class="hero__copy">
+          <div class="eyebrow">
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            <span>PNPM MONOREPO · 3 STACKS · REAL-TIME 3D &amp; AI WORKBENCH</span>
+          </div>
+          <h1 class="hero__title">
+            不只是页面，<br />
+            <span class="hero__gradient">把硬核前端做成空间体验。</span>
+          </h1>
+          <p class="hero__lead">
+            同一个 pnpm 工作区下的三套生产级前端架构：<strong>Forge</strong>（Nuxt 4 SSR + 3D 星核 + SSE 流式 Agent 工作台）、
+            <strong>Pulse</strong>（React 19 + WebGL 3D 实时遥测球体 + 160 evt/s Web Worker）、
+            <strong>Ops Console</strong>（Vue 3.5 + 10 万行虚拟表格 + JSON Schema 审批 + RBAC）。共享 294 枚 DTCG 设计令牌与 Reka UI 无障碍组件库。
           </p>
-        </header>
 
-        <div class="ds-grid">
-          <div class="panel">
-            <h3 class="panel__title">三层令牌</h3>
-            <ul class="panel__list">
-              <li><strong>Primitive</strong> — 原始色板、字阶、间距、圆角、阴影、动效，不带语义</li>
-              <li><strong>Semantic</strong> — 角色化别名（<code>color.text.primary</code> 等），按主题各一份</li>
-              <li><strong>Component</strong> — 组件槽位（<code>button.primary.bg</code> 等），主题无关</li>
-            </ul>
-            <p class="panel__note">294 个令牌 × 2 主题；组件只引用语义层与组件层，绝不直连原始值。</p>
+          <div class="hero__actions">
+            <a href="#stage" class="btn btn--primary">进入交互式空间展台</a>
+            <a href="#projects" class="btn btn--glass">浏览三栈技术拆解</a>
           </div>
 
-          <div class="panel">
-            <h3 class="panel__title">品牌色阶</h3>
-            <div class="swatches" role="img" aria-label="品牌色阶 50 到 900">
-              <span class="swatch" style="background: var(--color-brand-50)"></span>
-              <span class="swatch" style="background: var(--color-brand-100)"></span>
-              <span class="swatch" style="background: var(--color-brand-200)"></span>
-              <span class="swatch" style="background: var(--color-brand-300)"></span>
-              <span class="swatch" style="background: var(--color-brand-400)"></span>
-              <span class="swatch" style="background: var(--color-brand-500)"></span>
-              <span class="swatch" style="background: var(--color-brand-600)"></span>
-              <span class="swatch" style="background: var(--color-brand-700)"></span>
-              <span class="swatch" style="background: var(--color-brand-800)"></span>
-              <span class="swatch" style="background: var(--color-brand-900)"></span>
+          <dl class="hero__metrics">
+            <div class="metric">
+              <dt>共享 DTCG 令牌</dt>
+              <dd class="mono">294</dd>
             </div>
-            <h3 class="panel__title panel__title--tight">中性色阶</h3>
-            <div class="swatches" role="img" aria-label="中性色阶 0 到 1000">
-              <span class="swatch" style="background: var(--color-neutral-0)"></span>
-              <span class="swatch" style="background: var(--color-neutral-100)"></span>
-              <span class="swatch" style="background: var(--color-neutral-200)"></span>
-              <span class="swatch" style="background: var(--color-neutral-300)"></span>
-              <span class="swatch" style="background: var(--color-neutral-400)"></span>
-              <span class="swatch" style="background: var(--color-neutral-500)"></span>
-              <span class="swatch" style="background: var(--color-neutral-600)"></span>
-              <span class="swatch" style="background: var(--color-neutral-700)"></span>
-              <span class="swatch" style="background: var(--color-neutral-800)"></span>
-              <span class="swatch" style="background: var(--color-neutral-900)"></span>
-              <span class="swatch" style="background: var(--color-neutral-1000)"></span>
+            <div class="metric">
+              <dt>虚拟滚动压测</dt>
+              <dd class="mono">100k 行</dd>
             </div>
-          </div>
+            <div class="metric">
+              <dt>Worker 实时流</dt>
+              <dd class="mono">160 evt/s</dd>
+            </div>
+            <div class="metric">
+              <dt>axe 无障碍违规</dt>
+              <dd class="mono">0</dd>
+            </div>
+          </dl>
+        </div>
 
-          <div class="panel">
-            <h3 class="panel__title">组件库</h3>
-            <p class="panel__text">
-              <code>@showcase/ui-vue</code>：19 个组件 + 2 个 composable，基于 Reka UI 无头原语，样式全部来自令牌。
-            </p>
-            <ul class="panel__list panel__list--compact">
-              <li>表单：Field / Input / Select / Checkbox / RadioGroup</li>
-              <li>展示：Card / Badge / Avatar / Tabs / Table</li>
-              <li>浮层：Modal / Drawer / Tooltip / CommandPalette / Toast</li>
-            </ul>
-            <p class="panel__links">
-              <a href="../packages/ui-vue/storybook-static/index.html">Storybook</a>
-              <a href="../packages/tokens/dist/tokens.html">令牌文档页</a>
-            </p>
+        <div class="hero__stage-wrap">
+          <div class="orbit-card" id="orbit-card">
+            <canvas
+              id="orbit-canvas"
+              class="orbit-card__canvas"
+              aria-label="可拖拽旋转的三技术栈 3D 架构星环"
+            ></canvas>
+            <div class="orbit-card__hud">
+              <span class="hud-chip mono">
+                <span class="hud-chip__dot" aria-hidden="true"></span>
+                3D ARCHITECTURE ORBIT
+              </span>
+              <span class="hud-hint">拖拽 360° 旋转 · 点击星核切换聚焦</span>
+            </div>
+            <div class="orbit-card__dock" role="group" aria-label="聚焦 3D 星核">
+              <button type="button" class="orbit-btn is-active" data-focus-app="forge">
+                <span class="orbit-btn__dot" style="--c: #ff6b2c"></span>Forge · Agent
+              </button>
+              <button type="button" class="orbit-btn" data-focus-app="pulse">
+                <span class="orbit-btn__dot" style="--c: #00d2f0"></span>Pulse · 3D 指挥舱
+              </button>
+              <button type="button" class="orbit-btn" data-focus-app="ops">
+                <span class="orbit-btn__dot" style="--c: #10b981"></span>Ops · 100k 中后台
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="engineering" class="section">
+      <!-- Interactive Spatial Showcase Stage -->
+      <section id="stage" class="section wrap">
         <header class="section__head">
-          <h2 class="section__title">工程实践</h2>
-          <p class="section__desc">能展示的不只是界面，还有它是怎么被验证的。</p>
+          <p class="section__eyebrow mono">01 // INTERACTIVE STAGE</p>
+          <h2 class="section__title">一屏漫游：实时切换三套作品实屏</h2>
+          <p class="section__desc">告别平铺死图与下拉折叠——点选顶部产品或子视图胶囊，点击画幅可进入全屏高清灯箱检视每个像素。</p>
         </header>
 
-        <div class="facts">
-          <div class="fact">
-            <p class="fact__value">单仓</p>
-            <p class="fact__label">pnpm workspace，依赖一次性安装，脚本按包过滤</p>
+        <div class="stage-shell" id="spatial-stage">
+          <div class="stage-shell__rail" role="tablist" aria-label="切换展示项目">
+            <button type="button" class="stage-tab is-active" role="tab" aria-selected="true" data-stage-app="forge">
+              <span class="stage-tab__badge mono" style="--c: #ff6b2c">Nuxt 4 SSR</span>
+              <strong>Forge · AI Agent 工作台</strong>
+              <span>3D 管线星核 · Nitro SSE · 脉冲工作流</span>
+            </button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage-app="pulse">
+              <span class="stage-tab__badge mono" style="--c: #00d2f0">React 19 + TS7</span>
+              <strong>Pulse · 实时数据指挥舱</strong>
+              <span>WebGL 3D 拓扑球 · Web Worker · 4K 大屏</span>
+            </button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage-app="ops">
+              <span class="stage-tab__badge mono" style="--c: #10b981">Vue 3.5 SPA</span>
+              <strong>Ops Console · 企业运营中后台</strong>
+              <span>10 万行虚拟表 · Schema 审批 · RBAC</span>
+            </button>
           </div>
-          <div class="fact">
-            <p class="fact__value">全绿</p>
-            <p class="fact__label">typecheck / unit / build / lint 逐包可复现</p>
-          </div>
-          <div class="fact">
-            <p class="fact__value">axe</p>
-            <p class="fact__label">关键视图带可访问性断言，serious 级违规必须为 0</p>
-          </div>
-          <div class="fact">
-            <p class="fact__value">E2E</p>
-            <p class="fact__label">Playwright 真实运行，覆盖主流程与大屏场景</p>
+
+          <div class="stage-viewport">
+            <div class="stage-viewport__bar">
+              <div class="stage-subtabs" id="stage-subtabs" role="group" aria-label="切换当前项目视图"></div>
+              <button type="button" class="zoom-btn" id="open-lightbox">全屏高清检视 ⤢</button>
+            </div>
+
+            <div class="stage-frame" id="stage-frame">
+              <img
+                id="stage-img"
+                src="./assets/agent-landing.png"
+                alt="Forge AI Agent 工作台 3D 落地页实屏"
+                width="1440"
+                height="900"
+              />
+            </div>
+
+            <div class="stage-caption">
+              <div>
+                <h3 id="stage-caption-title">Forge · 3D 交互管线与活沙箱落地页</h3>
+                <p id="stage-caption-desc">Three.js 3D 执行星核可拖拽旋转，首屏内置 3 套可实时点击切换的场景沙箱与 SSE 帧高亮联动。</p>
+              </div>
+              <code class="stage-cmd mono" id="stage-cmd">pnpm run dev:agent</code>
+            </div>
           </div>
         </div>
-
-        <ul class="notes">
-          <li>TypeScript 版本分治：Vue 三包固定 TS 6（vue-tsc 与 TS 7 不兼容），React 应用用 TS 7，见 ADR 0001。</li>
-          <li>CI 三个 job：packages（令牌 + 组件库 + Storybook）、apps（typecheck / test / build）、e2e（Playwright）。</li>
-          <li>Mock 优先：MSW 与服务端确定性 Mock LLM，无密钥、无外网，演示可复现。</li>
-        </ul>
       </section>
 
-      <section id="run" class="section">
+      <!-- 3D Tilt Project Matrix -->
+      <section id="projects" class="section wrap">
         <header class="section__head">
-          <h2 class="section__title">运行</h2>
-          <p class="section__desc">在仓库根目录执行。</p>
+          <p class="section__eyebrow mono">02 // ARCHITECTURE MATRIX</p>
+          <h2 class="section__title">三大技术栈 · 各自啃下最硬的工程题</h2>
+          <p class="section__desc">悬停卡片体验 3D 空间光斑与景深倾角；点击卡片预览图可直接放大查看实机渲染效果。</p>
         </header>
 
-        <div class="commands">
-          <div class="command">
-            <code>pnpm install</code>
-            <button type="button" class="copy" data-copy="pnpm install">复制</button>
+        <div class="matrix-grid">
+          <article class="tilt-card" data-tilt style="--card-accent: #ff6b2c">
+            <div class="tilt-card__head">
+              <span class="pill-tag mono">PROJECT C · NUXT 4 SSR</span>
+              <span class="pill-port mono">:3000</span>
+            </div>
+            <figure class="tilt-card__media" data-lightbox="./assets/agent-workflows.png" data-lightbox-title="Forge · 脉冲能量工作流画布">
+              <img src="./assets/agent-workflows.png" alt="Forge AI Agent 工作流画布实屏" loading="lazy" />
+              <span class="media-badge">点击放大</span>
+            </figure>
+            <h3>Forge · AI Agent 工作台</h3>
+            <p class="tilt-card__lead">面向 AI Agent 交付与评测的全链路前端：3D 执行核心 + Nitro BFF 流式对话 + 可运行分支画布。</p>
+            <ul class="check-list">
+              <li>Three.js 3D 管线星核 + 首屏 3 场景活交互沙箱</li>
+              <li>Nitro BFF 确定性 SSE 流式推送与工具调用轨迹展开</li>
+              <li>markdown-it + DOMPurify 双重消毒 + Shiki 双主题高亮</li>
+              <li>@xyflow/vue 脉冲能量流连线、条件分支与自动 fitView</li>
+            </ul>
+            <div class="chip-wrap">
+              <span>Nuxt 4</span><span>Three.js</span><span>Nitro SSE</span><span>@xyflow/vue</span><span>Shiki</span>
+            </div>
+          </article>
+
+          <article class="tilt-card" data-tilt style="--card-accent: #00d2f0">
+            <div class="tilt-card__head">
+              <span class="pill-tag mono">PROJECT B · REACT 19 + TS 7</span>
+              <span class="pill-port mono">:5174</span>
+            </div>
+            <figure class="tilt-card__media" data-lightbox="./assets/console-live.png" data-lightbox-title="Pulse · 3D 实时边缘拓扑指挥舱">
+              <img src="./assets/console-live.png" alt="Pulse 实时数据指挥舱实屏" loading="lazy" />
+              <span class="media-badge">点击放大</span>
+            </figure>
+            <h3>Pulse · 实时数据指挥舱</h3>
+            <p class="tilt-card__lead">航天级高频遥测监控台：Web Worker 脱离主线程聚合 + 3D 实时脉冲拓扑地球 + 时间轴倒带回放。</p>
+            <ul class="check-list">
+              <li>Three.js 3D 边缘拓扑球体，点击区域节点联动全局筛选</li>
+              <li>160 evt/s Web Worker 事件流，主线程稳态 60fps 渲染</li>
+              <li>时间轴暂停回放 + 后台静默缓冲 + 一键跳回实时边缘</li>
+              <li>Container Query 无缝伸缩至 2560×1440 4K 监控大屏</li>
+            </ul>
+            <div class="chip-wrap">
+              <span>React 19</span><span>Three.js</span><span>Web Worker</span><span>motion</span><span>ECharts</span>
+            </div>
+          </article>
+
+          <article class="tilt-card" data-tilt style="--card-accent: #10b981">
+            <div class="tilt-card__head">
+              <span class="pill-tag mono">PROJECT A · VUE 3.5 SPA</span>
+              <span class="pill-port mono">:5173</span>
+            </div>
+            <figure class="tilt-card__media" data-lightbox="./assets/admin-dashboard.png" data-lightbox-title="Ops Console · 翠玉玻璃企业运营中后台">
+              <img src="./assets/admin-dashboard.png" alt="Ops Console 运营中后台实屏" loading="lazy" />
+              <span class="media-badge">点击放大</span>
+            </figure>
+            <h3>Ops Console · 企业运营中后台</h3>
+            <p class="tilt-card__lead">复杂企服中后台工程范本：十万行无卡顿表格、声明式动态表单、按钮级 RBAC 与全局 ⌘K 指令舱。</p>
+            <ul class="check-list">
+              <li>TanStack Table + Virtual 100,000 行跨虚拟集全选与键盘导航</li>
+              <li>JSON Schema 驱动审批表单：条件联动、分组与实时校验</li>
+              <li>按钮级 RBAC 权限矩阵：切角色即时变更可用态与提示</li>
+              <li>⌘K 全局命令面板、中英双语 i18n 与 MSW 离线沙箱</li>
+            </ul>
+            <div class="chip-wrap">
+              <span>Vue 3.5</span><span>Pinia</span><span>TanStack Virtual</span><span>Reka UI</span><span>vue-i18n</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Live Design Token & Shared Architecture -->
+      <section id="tokens" class="section wrap">
+        <header class="section__head">
+          <p class="section__eyebrow mono">03 // LIVE DESIGN SYSTEM</p>
+          <h2 class="section__title">一核四境：DTCG 2025.10 令牌引擎</h2>
+          <p class="section__desc">点击下方实时色卡直接驱动当前页面的 CSS 变量——所有子应用共享同一套三层语义令牌，同时各自拥有独立品牌性格。</p>
+        </header>
+
+        <div class="token-panel">
+          <div class="token-layers">
+            <div class="layer-card">
+              <span class="layer-card__num mono">L1</span>
+              <h3>Primitives · 基础原子</h3>
+              <p>色阶、间距、圆角、字阶与动效缓动曲线，严格按 W3C DTCG 2025.10 格式声明。</p>
+            </div>
+            <div class="layer-card">
+              <span class="layer-card__num mono">L2</span>
+              <h3>Semantic · 语义映射</h3>
+              <p>暗/亮双主题与各应用专属主色映射，Style Dictionary 5 一次编译输出 CSS + TS 类型。</p>
+            </div>
+            <div class="layer-card">
+              <span class="layer-card__num mono">L3</span>
+              <h3>Components · 19 无障碍原语</h3>
+              <p>@showcase/ui-vue 基于 Reka UI 封装，全套 Storybook 11 文档 + axe-core 零违规验证。</p>
+            </div>
           </div>
-          <div class="command">
-            <code>pnpm run build:packages</code>
-            <button type="button" class="copy" data-copy="pnpm run build:packages">复制</button>
+
+          <div class="token-live">
+            <p class="token-live__label mono">LIVE TOKEN PLAYGROUND · 点击实时切换全站主题</p>
+            <div class="swatch-row">
+              <button type="button" class="swatch-btn" data-set-skin="aurora">
+                <span class="swatch-dot" style="background: linear-gradient(135deg, #2563eb, #06b6d4)"></span>
+                <span><strong>极光陶瓷白</strong><small>明快画廊 · 高对比</small></span>
+              </button>
+              <button type="button" class="swatch-btn" data-set-skin="obsidian">
+                <span class="swatch-dot" style="background: linear-gradient(135deg, #38bdf8, #818cf8)"></span>
+                <span><strong>深空曜石黑</strong><small>夜航玻璃 · 霓虹边</small></span>
+              </button>
+              <button type="button" class="swatch-btn" data-set-skin="forge">
+                <span class="swatch-dot" style="background: linear-gradient(135deg, #ff6b2c, #ffb454)"></span>
+                <span><strong>熔炉激光橙</strong><small>Forge AI 主视觉</small></span>
+              </button>
+              <button type="button" class="swatch-btn" data-set-skin="pulse">
+                <span class="swatch-dot" style="background: linear-gradient(135deg, #00e5ff, #10b981)"></span>
+                <span><strong>航天雷达青</strong><small>Pulse 3D 指挥舱</small></span>
+              </button>
+            </div>
           </div>
-          <div class="command">
-            <code>pnpm run dev:admin</code>
-            <button type="button" class="copy" data-copy="pnpm run dev:admin">复制</button>
+        </div>
+      </section>
+
+      <!-- Engineering Guardrails -->
+      <section id="engineering" class="section wrap">
+        <header class="section__head">
+          <p class="section__eyebrow mono">04 // ENGINEERING DISCIPLINE</p>
+          <h2 class="section__title">不止好看，每一层都有硬工程兜底</h2>
+        </header>
+
+        <div class="guard-grid">
+          <article class="guard-card">
+            <span class="guard-card__k mono">WEBGL + FALLBACK</span>
+            <h3>3D 双引擎零黑屏</h3>
+            <p>Three.js WebGL 优先渲染 60fps 3D 交互场景，软件环境或无头 CI 自动无缝降级高精 3D 投影 Canvas2D。</p>
+          </article>
+          <article class="guard-card">
+            <span class="guard-card__k mono">TS 6 / TS 7 SPLIT</span>
+            <h3>双版本 TypeScript 分治</h3>
+            <p>React 19 应用率先尝鲜 TypeScript 7 (tsgo)，Vue/Nuxt 生态稳定运行在 TypeScript 6，附完整 ADR 架构决策记录。</p>
+          </article>
+          <article class="guard-card">
+            <span class="guard-card__k mono">A11Y + PLAYWRIGHT</span>
+            <h3>自动化端到端门禁</h3>
+            <p>Vitest 单元测试 + Playwright 跨视口 E2E（含 2560×1440 大屏断言）+ axe-core 无障碍扫描与 oxlint 极速校验。</p>
+          </article>
+          <article class="guard-card">
+            <span class="guard-card__k mono">ZERO-SECRET DEMO</span>
+            <h3>确定性离线演示</h3>
+            <p>MSW 与确定性 Mock SSE 引擎驱动全部数据流，零外部密钥依赖，克隆即跑，同时支持通过环境变量一键切真实 LLM。</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Run Commands -->
+      <section id="run" class="section wrap">
+        <header class="section__head">
+          <p class="section__eyebrow mono">05 // QUICK LAUNCH</p>
+          <h2 class="section__title">克隆即跑 · 一键复制命令</h2>
+        </header>
+
+        <div class="cmd-grid">
+          <div class="cmd-card">
+            <span class="cmd-card__label">安装并构建共享包</span>
+            <pre class="mono"><code>pnpm install &amp;&amp; pnpm run build:packages</code></pre>
+            <button type="button" class="copy-btn" data-copy="pnpm install && pnpm run build:packages">复制</button>
           </div>
-          <div class="command">
-            <code>pnpm run dev:console</code>
-            <button type="button" class="copy" data-copy="pnpm run dev:console">复制</button>
+          <div class="cmd-card">
+            <span class="cmd-card__label">启动 Forge · AI Agent 工作台</span>
+            <pre class="mono"><code>pnpm run dev:agent</code></pre>
+            <button type="button" class="copy-btn" data-copy="pnpm run dev:agent">复制</button>
           </div>
-          <div class="command">
-            <code>pnpm run dev:agent</code>
-            <button type="button" class="copy" data-copy="pnpm run dev:agent">复制</button>
+          <div class="cmd-card">
+            <span class="cmd-card__label">启动 Pulse · 3D 实时指挥舱</span>
+            <pre class="mono"><code>pnpm run dev:console</code></pre>
+            <button type="button" class="copy-btn" data-copy="pnpm run dev:console">复制</button>
           </div>
-          <div class="command">
-            <code>pnpm run storybook</code>
-            <button type="button" class="copy" data-copy="pnpm run storybook">复制</button>
+          <div class="cmd-card">
+            <span class="cmd-card__label">启动 Ops Console · 运营中后台</span>
+            <pre class="mono"><code>pnpm run dev:admin</code></pre>
+            <button type="button" class="copy-btn" data-copy="pnpm run dev:admin">复制</button>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <p>
-        本页依赖已构建的令牌与组件库产物：先执行 <code>pnpm run build:packages</code>，再直接打开
-        <code>portfolio/index.html</code>。
-      </p>
-      <p class="site-footer__meta">截图由 <code>portfolio/scripts/capture.mjs</code> 生成。</p>
+    <footer class="footer wrap">
+      <div class="footer__left">
+        <strong>LIHANG.LAB · Frontend Showcase</strong>
+        <span>Vue 3.5 · React 19 · Nuxt 4 · Three.js · DTCG 2025.10</span>
+      </div>
+      <div class="footer__right mono">
+        <a href="https://github.com/qlheric" target="_blank" rel="noopener noreferrer">github.com/qlheric</a>
+      </div>
     </footer>
 
-    <!-- Classic deferred script on purpose: ES modules are blocked by CORS when the
-         page is opened straight from disk (file://), which would disable the theme
-         toggle and the copy buttons. -->
-    <script src="./main.js" defer></script>
+    <!-- Fullscreen Lightbox Modal -->
+    <dialog class="lightbox" id="lightbox" aria-label="实屏高清放大检视">
+      <div class="lightbox__inner">
+        <header class="lightbox__head">
+          <strong id="lightbox-title">预览</strong>
+          <button type="button" class="lightbox__close" id="close-lightbox" aria-label="关闭放大视图">✕ ESC</button>
+        </header>
+        <div class="lightbox__body">
+          <img id="lightbox-img" src="" alt="" />
+        </div>
+      </div>
+    </dialog>
+
+    <script defer src="./main.js"></script>
   </body>
 </html>

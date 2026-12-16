@@ -6,14 +6,63 @@
   box-sizing: border-box;
 }
 
-html {
+html,
+html[data-theme='dark'] {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   color-scheme: dark;
+
+  /* Forge signature visual identity: Thermal Laser Orange + Glacial Cyan */
+  --forge-cyan: #22d3ee;
+  --forge-violet: #a855f7;
+  --color-bg-canvas: #070b14;
+  --color-bg-surface: #0e1628;
+  --color-bg-raised: #16223a;
+  --color-bg-sunken: #050811;
+  --color-border-subtle: rgba(148, 163, 184, 0.16);
+  --color-border-default: rgba(148, 163, 184, 0.28);
+  --color-border-strong: rgba(148, 163, 184, 0.42);
+  --color-border-brand: rgba(255, 107, 44, 0.62);
+  --color-text-primary: #f4f7ff;
+  --color-text-secondary: #b9c7e2;
+  --color-text-tertiary: #8496b8;
+  --color-text-brand: #ff8a56;
+  --color-bg-brand-subtle: rgba(255, 107, 44, 0.16);
+  --color-action-primary-bg: #ff6b2c;
+  --color-action-primary-bg-hover: #ff824d;
+  --color-action-primary-border: #ff7c43;
+  --color-action-primary-text: #080b12;
+  --color-feedback-brand-bg: rgba(255, 107, 44, 0.16);
+  --color-feedback-brand-border: rgba(255, 107, 44, 0.45);
+  --color-feedback-brand-text: #ff9c70;
+  --focus-ring: #ff8a56;
 }
 
-[data-theme='light'] {
+html[data-theme='light'] {
   color-scheme: light;
+  --forge-cyan: #0284c7;
+  --forge-violet: #7c3aed;
+  --color-bg-canvas: #f5f8ff;
+  --color-bg-surface: #ffffff;
+  --color-bg-raised: #eef4ff;
+  --color-bg-sunken: #eaf0fb;
+  --color-border-subtle: rgba(15, 23, 42, 0.1);
+  --color-border-default: rgba(15, 23, 42, 0.18);
+  --color-border-strong: rgba(15, 23, 42, 0.32);
+  --color-border-brand: rgba(234, 88, 12, 0.45);
+  --color-text-primary: #0b1324;
+  --color-text-secondary: #334155;
+  --color-text-tertiary: #52627a;
+  --color-text-brand: #c2410c;
+  --color-bg-brand-subtle: rgba(234, 88, 12, 0.12);
+  --color-action-primary-bg: #ea580c;
+  --color-action-primary-bg-hover: #c2410c;
+  --color-action-primary-border: #ea580c;
+  --color-action-primary-text: #ffffff;
+  --color-feedback-brand-bg: rgba(234, 88, 12, 0.1);
+  --color-feedback-brand-border: rgba(234, 88, 12, 0.35);
+  --color-feedback-brand-text: #9a3412;
+  --focus-ring: #ea580c;
 }
 
 body {

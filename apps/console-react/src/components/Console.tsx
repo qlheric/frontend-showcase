@@ -32,6 +32,7 @@ import { ScopeBar } from './ScopeBar';
 import { ServiceHealthChart } from './ServiceHealthChart';
 import { TimelineScrubber } from './TimelineScrubber';
 import { TopBar, BrandMark } from './TopBar';
+import { Topology3D } from './Topology3D';
 import { TrendChart } from './TrendChart';
 
 const NO_SERVICES: readonly ServiceDef[] = [];
@@ -295,6 +296,13 @@ export function Console() {
         <main className="console__main">
           <div className="console__grid">
             <KpiStrip items={kpis} />
+            <Topology3D
+              bars={regionBars}
+              isLive={cursor.isLive}
+              framesReceived={stream.framesReceived}
+              selectedRegion={selection.region}
+              onToggleRegion={toggleRegion}
+            />
             <TrendChart
               model={trendModel}
               metric={metric}

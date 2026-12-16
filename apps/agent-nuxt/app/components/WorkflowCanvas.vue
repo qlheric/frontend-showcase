@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import {
   Background,
   Controls,
@@ -36,6 +36,29 @@ onPaneClick(() => {
   selectedId.value = null;
 });
 
+let fitTimer: ReturnType<typeof setTimeout> | null = null;
+let resizeObserver: ResizeObserver | null = null;
+
+function scheduleFit() {
+  if (fitTimer) clearTimeout(fitTimer);
+  fitTimer = setTimeout(() => {
+    void fitView({ padding: 0.14, maxZoom: 1.05, duration: 280 });
+  }, 140);
+}
+
+onMounted(() => {
+  void nextTick(() => scheduleFit());
+  if (wrapperRef.value && typeof ResizeObserver !== 'undefined') {
+    resizeObserver = new ResizeObserver(() => scheduleFit());
+    resizeObserver.observe(wrapperRef.value);
+  }
+});
+
+onBeforeUnmount(() => {
+  if (fitTimer) clearTimeout(fitTimer);
+  resizeObserver?.disconnect();
+});
+
 /** Flow coordinates at the centre of the visible canvas (used when adding nodes). */
 function getCenterPosition(): XYPosition {
   const element = wrapperRef.value;
@@ -46,7 +69,8 @@ function getCenterPosition(): XYPosition {
       x: rect.left + rect.width / 2,
       y: rect.top + rect.height / 2,
     });
-  } catch {
+  } catch (error) {
+    console.debug('[WorkflowCanvas] screenToFlowPosition fallback', error);
     return { x: rect.width / 2, y: rect.height / 2 };
   }
 }

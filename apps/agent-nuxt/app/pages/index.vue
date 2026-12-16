@@ -1,8 +1,32 @@
 <script setup lang="ts">
+import { ref } from 'vue';
 import { UiCard } from '@showcase/ui-vue';
 import AppIcon from '~/components/AppIcon.vue';
 import LandingPreview from '~/components/LandingPreview.vue';
 import type { IconName } from '~/lib/icons';
+
+const activeLifecycle = ref<number>(0);
+
+function handleCardMove(event: MouseEvent) {
+  const el = event.currentTarget as HTMLElement | null;
+  if (!el) return;
+  const rect = el.getBoundingClientRect();
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+  const rx = ((y / rect.height) - 0.5) * -7;
+  const ry = ((x / rect.width) - 0.5) * 7;
+  el.style.setProperty('--mx', `${x}px`);
+  el.style.setProperty('--my', `${y}px`);
+  el.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+  el.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+}
+
+function handleCardLeave(event: MouseEvent) {
+  const el = event.currentTarget as HTMLElement | null;
+  if (!el) return;
+  el.style.setProperty('--rx', '0deg');
+  el.style.setProperty('--ry', '0deg');
+}
 
 const SITE_URL = 'https://forge-agent.showcase.example';
 const pageTitle = 'Forge · Agent 工作台 — 可观测的 AI Agent 对话与工作流画布';
@@ -183,7 +207,15 @@ useSchemaOrg([
       </header>
 
       <div class="features">
-        <UiCard v-for="feature in features" :key="feature.index" as="article" padding="lg" class="feature">
+        <UiCard
+          v-for="feature in features"
+          :key="feature.index"
+          as="article"
+          padding="lg"
+          class="feature"
+          @mousemove="handleCardMove"
+          @mouseleave="handleCardLeave"
+        >
           <div class="feature__top">
             <span class="feature__icon" aria-hidden="true">
               <AppIcon :name="feature.icon" :size="18" />
@@ -208,7 +240,14 @@ useSchemaOrg([
 
       <div class="lifecycle">
         <ol class="lifecycle__steps">
-          <li v-for="step in steps" :key="step.no" class="lifecycle__step">
+          <li
+            v-for="(step, idx) in steps"
+            :key="step.no"
+            class="lifecycle__step"
+            :class="{ 'is-active': activeLifecycle === idx }"
+            @mouseenter="activeLifecycle = idx"
+            @click="activeLifecycle = idx"
+          >
             <span class="lifecycle__no mono">{{ step.no }}</span>
             <div class="lifecycle__body">
               <h3 class="lifecycle__title">{{ step.title }}</h3>
@@ -220,24 +259,24 @@ useSchemaOrg([
 
         <div class="sse-card" aria-label="SSE 事件示例">
           <div class="sse-card__head">
-            <span class="sse-card__dots" aria-hidden="true"><i /><i /><i /></span>
+            <span class="sse-card__pulse" aria-hidden="true" />
             <span class="mono">/api/chat/stream</span>
             <span class="sse-card__type mono">text/event-stream</span>
           </div>
-          <pre class="sse-card__pre mono"><code><span class="sse-ev">event:</span> run_start
-<span class="sse-data">data:</span> {"runId":"run_7k2","provider":"mock","model":"forge-mock-1","seed":4821}
+          <pre class="sse-card__pre mono"><code><span class="sse-block" :class="{ 'is-hot': activeLifecycle === 0 }"><span class="sse-ev">event:</span> run_start
+<span class="sse-data">data:</span> {"runId":"run_7k2","provider":"mock","model":"forge-mock-1","seed":4821}</span>
 
-<span class="sse-ev">event:</span> tool_start
+<span class="sse-block" :class="{ 'is-hot': activeLifecycle === 1 }"><span class="sse-ev">event:</span> tool_start
 <span class="sse-data">data:</span> {"id":"call_1","name":"search_docs","arguments":{"query":"工单分流","topK":3}}
 
 <span class="sse-ev">event:</span> tool_end
-<span class="sse-data">data:</span> {"id":"call_1","status":"success","result":"命中 3 篇文档","durationMs":286}
+<span class="sse-data">data:</span> {"id":"call_1","status":"success","result":"命中 3 篇文档","durationMs":286}</span>
 
-<span class="sse-ev">event:</span> token
-<span class="sse-data">data:</span> {"delta":"## 推荐结构"}
+<span class="sse-block" :class="{ 'is-hot': activeLifecycle === 2 }"><span class="sse-ev">event:</span> token
+<span class="sse-data">data:</span> {"delta":"## 推荐结构"}</span>
 
-<span class="sse-ev">event:</span> done
-<span class="sse-data">data:</span> {"finishReason":"stop","usage":{"promptTokens":42,"completionTokens":318}}</code></pre>
+<span class="sse-block" :class="{ 'is-hot': activeLifecycle === 3 }"><span class="sse-ev">event:</span> done
+<span class="sse-data">data:</span> {"finishReason":"stop","usage":{"promptTokens":42,"completionTokens":318}}</span></code></pre>
         </div>
       </div>
     </section>
@@ -346,18 +385,20 @@ useSchemaOrg([
 .hero::before {
   content: '';
   position: absolute;
-  inset: -40px 0 auto 0;
-  height: 420px;
+  inset: -48px -20px auto -20px;
+  height: 520px;
   z-index: -1;
   background:
-    radial-gradient(46% 60% at 18% 10%, color-mix(in srgb, var(--color-action-primary-bg) 16%, transparent), transparent 70%),
-    linear-gradient(to right, color-mix(in srgb, var(--color-border-subtle) 55%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--color-border-subtle) 55%, transparent) 1px, transparent 1px);
+    radial-gradient(48% 62% at 16% 14%, color-mix(in srgb, var(--color-action-primary-bg) 22%, transparent), transparent 72%),
+    radial-gradient(44% 58% at 84% 24%, color-mix(in srgb, var(--forge-cyan, #22d3ee) 18%, transparent), transparent 72%),
+    linear-gradient(to right, color-mix(in srgb, var(--color-border-subtle) 65%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-border-subtle) 65%, transparent) 1px, transparent 1px);
   background-size:
     100% 100%,
-    44px 44px,
-    44px 44px;
-  mask-image: radial-gradient(70% 80% at 30% 30%, #000 20%, transparent 100%);
+    100% 100%,
+    42px 42px,
+    42px 42px;
+  mask-image: radial-gradient(78% 82% at 44% 34%, #000 22%, transparent 100%);
   pointer-events: none;
 }
 
@@ -379,9 +420,10 @@ useSchemaOrg([
 
 .hero__accent {
   background: linear-gradient(
-    100deg,
-    var(--color-text-brand) 0%,
-    color-mix(in srgb, var(--color-text-brand) 60%, var(--color-chart-3)) 100%
+    98deg,
+    var(--color-action-primary-bg) 0%,
+    #ffb454 48%,
+    var(--forge-cyan, #22d3ee) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -484,14 +526,21 @@ useSchemaOrg([
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  overflow: hidden;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  background:
+    radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--color-action-primary-bg) 16%, transparent), transparent 70%),
+    color-mix(in srgb, var(--color-bg-surface) 92%, transparent);
   transition:
     border-color var(--motion-duration-fast) var(--motion-easing-standard),
-    transform var(--motion-duration-fast) var(--motion-easing-standard);
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow var(--motion-duration-fast) var(--motion-easing-standard);
 }
 
 .feature:hover {
   border-color: var(--color-border-brand);
-  transform: translateY(-2px);
+  box-shadow: 0 18px 38px -20px color-mix(in srgb, var(--color-action-primary-bg) 42%, transparent);
 }
 
 .feature__top {
@@ -552,11 +601,36 @@ useSchemaOrg([
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr);
   gap: var(--space-3);
-  padding: var(--space-3) 0;
+  padding: var(--space-3) var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.lifecycle__step:hover,
+.lifecycle__step.is-active {
+  border-color: var(--color-border-brand);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-action-primary-bg) 14%, transparent),
+    color-mix(in srgb, var(--color-bg-surface) 88%, transparent)
+  );
+  transform: translateX(4px);
 }
 
 .lifecycle__step + .lifecycle__step {
-  border-top: 1px solid var(--color-border-subtle);
+  margin-top: 2px;
+}
+
+.lifecycle__step.is-active .lifecycle__no {
+  border-color: var(--color-action-primary-bg);
+  background-color: var(--color-action-primary-bg);
+  color: var(--color-action-primary-text);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--color-action-primary-bg) 45%, transparent);
 }
 
 .lifecycle__no {
@@ -624,20 +698,29 @@ useSchemaOrg([
   font-size: var(--font-size-xs);
 }
 
-.sse-card__dots {
-  display: inline-flex;
-  gap: 5px;
-}
-
-.sse-card__dots i {
+.sse-card__pulse {
   width: 8px;
   height: 8px;
   border-radius: var(--radius-full);
-  background-color: var(--color-border-strong);
+  background-color: var(--forge-cyan, #22d3ee);
+  box-shadow: 0 0 10px var(--forge-cyan, #22d3ee);
+  animation: forge-pulse 1.5s ease-in-out infinite;
 }
 
-.sse-card__dots i:first-child {
-  background-color: var(--color-action-primary-bg);
+.sse-block {
+  display: inline-block;
+  width: 100%;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.sse-block.is-hot {
+  border-left-color: var(--color-action-primary-bg);
+  background-color: color-mix(in srgb, var(--color-action-primary-bg) 14%, transparent);
 }
 
 .sse-card__type {
@@ -779,14 +862,28 @@ useSchemaOrg([
 }
 
 .faq {
+  position: relative;
+  overflow: hidden;
   border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-bg-surface);
-  transition: border-color var(--motion-duration-fast) var(--motion-easing-standard);
+  border-left: 3px solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+  background: color-mix(in srgb, var(--color-bg-surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.faq:hover {
+  border-color: var(--color-border-brand);
+  transform: translateX(3px);
 }
 
 .faq[open] {
-  border-color: var(--color-border-default);
+  border-color: var(--color-border-brand);
+  border-left-color: var(--color-action-primary-bg);
+  box-shadow: 0 16px 32px -22px color-mix(in srgb, var(--color-action-primary-bg) 42%, transparent);
 }
 
 .faq__question {

@@ -9,14 +9,67 @@
   box-sizing: border-box;
 }
 
-html {
+html,
+html[data-theme='dark'] {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   color-scheme: dark;
+
+  /* Ops Console signature identity: Crisp Emerald + Cobalt Glass */
+  --color-bg-canvas: #08101c;
+  --color-bg-surface: #0f1b2d;
+  --color-bg-raised: #16263f;
+  --color-bg-sunken: #060c16;
+  --color-border-subtle: rgba(148, 163, 184, 0.16);
+  --color-border-default: rgba(148, 163, 184, 0.28);
+  --color-border-strong: rgba(148, 163, 184, 0.42);
+  --color-border-brand: rgba(16, 185, 129, 0.56);
+  --color-text-primary: #f1f7fd;
+  --color-text-secondary: #b6c9df;
+  --color-text-tertiary: #7e97b4;
+  --color-text-brand: #34d399;
+  --color-bg-brand-subtle: rgba(16, 185, 129, 0.14);
+  --color-brand-300: #6ee7b7;
+  --color-brand-400: #34d399;
+  --color-brand-500: #10b981;
+  --color-brand-600: #059669;
+  --color-action-primary-bg: #10b981;
+  --color-action-primary-bg-hover: #34d399;
+  --color-action-primary-text: #04130e;
+  --color-chart-1: #34d399;
+  --color-chart-2: #38bdf8;
+  --color-chart-3: #fbbf24;
+  --color-chart-4: #a78bfa;
+  --color-chart-5: #fb7185;
+  --color-chart-6: #60a5fa;
+  --focus-ring: #34d399;
 }
 
 html[data-theme='light'] {
   color-scheme: light;
+  --color-bg-canvas: #f5f9f8;
+  --color-bg-surface: #ffffff;
+  --color-bg-raised: #eef6f4;
+  --color-bg-sunken: #e7f1ee;
+  --color-border-subtle: rgba(15, 23, 42, 0.1);
+  --color-border-default: rgba(15, 23, 42, 0.18);
+  --color-border-strong: rgba(15, 23, 42, 0.3);
+  --color-border-brand: rgba(5, 150, 105, 0.48);
+  --color-text-primary: #0b1a16;
+  --color-text-secondary: #334e47;
+  --color-text-tertiary: #536e67;
+  --color-text-brand: #047857;
+  --color-bg-brand-subtle: rgba(16, 185, 129, 0.12);
+  --color-brand-300: #34d399;
+  --color-brand-400: #10b981;
+  --color-brand-500: #059669;
+  --color-brand-600: #047857;
+  --color-action-primary-bg: #059669;
+  --color-action-primary-bg-hover: #047857;
+  --color-action-primary-text: #ffffff;
+  --color-chart-1: #059669;
+  --color-chart-2: #0284c7;
+  --focus-ring: #059669;
 }
 
 html,

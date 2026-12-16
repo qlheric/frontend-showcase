@@ -269,7 +269,8 @@ function handleDelete(id: string) {
   min-height: 420px;
   overflow: hidden;
   background:
-    radial-gradient(50% 60% at 70% 0%, color-mix(in srgb, var(--color-action-primary-bg) 8%, transparent), transparent 70%),
+    radial-gradient(52% 58% at 76% 0%, color-mix(in srgb, var(--color-action-primary-bg) 14%, transparent), transparent 72%),
+    radial-gradient(46% 52% at 14% 92%, color-mix(in srgb, var(--forge-cyan, #22d3ee) 11%, transparent), transparent 72%),
     var(--color-bg-canvas);
 }
 
@@ -395,9 +396,10 @@ function handleDelete(id: string) {
 .chat-thread {
   flex: 1 1 auto;
   min-height: 0;
-  padding: var(--space-6) var(--space-5) var(--space-4);
+  padding: var(--space-6) var(--space-5) var(--space-6);
   overflow-y: auto;
   scroll-behavior: smooth;
+  scroll-padding-top: var(--space-6);
 }
 
 .chat-thread__list {

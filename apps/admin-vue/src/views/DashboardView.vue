@@ -139,6 +139,27 @@ function sparklinePoints(values: number[]): string {
 function refresh(): void {
   void query.refetch();
 }
+
+function handleKpiMove(event: MouseEvent): void {
+  const el = event.currentTarget as HTMLElement | null;
+  if (!el) return;
+  const rect = el.getBoundingClientRect();
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+  const rx = ((y / rect.height) - 0.5) * -7;
+  const ry = ((x / rect.width) - 0.5) * 7;
+  el.style.setProperty('--mx', `${x}px`);
+  el.style.setProperty('--my', `${y}px`);
+  el.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+  el.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+}
+
+function handleKpiLeave(event: MouseEvent): void {
+  const el = event.currentTarget as HTMLElement | null;
+  if (!el) return;
+  el.style.setProperty('--rx', '0deg');
+  el.style.setProperty('--ry', '0deg');
+}
 </script>
 
 <template>
@@ -202,7 +223,13 @@ function refresh(): void {
     <!-- Content -->
     <template v-else-if="data">
       <section class="kpi-grid" :aria-label="t('dashboard.title')">
-        <article v-for="kpi in data.kpis" :key="kpi.id" class="kpi-card">
+        <article
+          v-for="kpi in data.kpis"
+          :key="kpi.id"
+          class="kpi-card"
+          @mousemove="handleKpiMove"
+          @mouseleave="handleKpiLeave"
+        >
           <div class="kpi-card__top">
             <h2 class="kpi-card__label">{{ t(KPI_LABEL_KEYS[kpi.id]) }}</h2>
             <span
@@ -330,21 +357,41 @@ function refresh(): void {
 }
 
 .kpi-card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
   padding: var(--card-padding);
   border: 1px solid var(--card-border);
-  border-radius: var(--card-radius);
-  background-color: var(--card-bg);
-  box-shadow: var(--card-shadow);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(220px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--color-brand-400) 18%, transparent), transparent 72%),
+    color-mix(in srgb, var(--card-bg) 92%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--color-brand-400) 24%, transparent),
+    0 16px 32px -24px color-mix(in srgb, var(--color-brand-500) 40%, transparent);
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition:
     border-color var(--motion-duration-fast) var(--motion-easing-standard),
-    transform var(--motion-duration-fast) var(--motion-easing-standard);
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-brand-400), var(--color-chart-2), transparent 88%);
+  opacity: 0.72;
 }
 
 .kpi-card:hover {
-  border-color: var(--color-border-default);
+  border-color: var(--color-border-brand);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--color-brand-400) 38%, transparent),
+    0 20px 36px -22px color-mix(in srgb, var(--color-brand-500) 56%, transparent);
 }
 
 .kpi-card--skeleton {

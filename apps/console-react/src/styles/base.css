@@ -19,10 +19,48 @@ html {
 
 html[data-theme='dark'] {
   color-scheme: dark;
+  /* Pulse Aerospace Cyan + Obsidian Silver signature palette */
+  --color-bg-canvas: #040914;
+  --color-bg-surface: #0a1526;
+  --color-bg-raised: #11223b;
+  --color-bg-sunken: #030710;
+  --color-border-subtle: rgba(56, 189, 248, 0.15);
+  --color-border-default: rgba(56, 189, 248, 0.28);
+  --color-border-strong: rgba(56, 189, 248, 0.44);
+  --color-border-brand: rgba(0, 229, 255, 0.62);
+  --color-text-primary: #eef8ff;
+  --color-text-secondary: #a8c6df;
+  --color-text-tertiary: #6e92b4;
+  --color-text-brand: #00e5ff;
+  --color-bg-brand-subtle: rgba(0, 229, 255, 0.14);
+  --color-brand-400: #22d3ee;
+  --color-brand-500: #00e5ff;
+  --color-brand-600: #0891b2;
+  --color-action-primary-bg: #00d2f0;
+  --color-action-primary-bg-hover: #38e8ff;
+  --color-action-primary-text: #04101c;
+  --focus-ring: #00e5ff;
 }
 
 html[data-theme='light'] {
   color-scheme: light;
+  --color-bg-canvas: #f2f8fc;
+  --color-bg-surface: #ffffff;
+  --color-bg-raised: #e8f3fa;
+  --color-bg-sunken: #e4eff7;
+  --color-border-subtle: rgba(2, 132, 199, 0.14);
+  --color-border-default: rgba(2, 132, 199, 0.24);
+  --color-border-strong: rgba(2, 132, 199, 0.38);
+  --color-border-brand: rgba(2, 132, 199, 0.55);
+  --color-text-primary: #07192c;
+  --color-text-secondary: #2d4c68;
+  --color-text-tertiary: #4f6f8c;
+  --color-text-brand: #0369a1;
+  --color-bg-brand-subtle: rgba(2, 132, 199, 0.12);
+  --color-brand-400: #0ea5e9;
+  --color-brand-500: #0284c7;
+  --color-brand-600: #0369a1;
+  --focus-ring: #0284c7;
 }
 
 body {

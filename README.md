@@ -1,15 +1,22 @@
-# Frontend Showcase
+# Frontend Showcase · 3D Interactive & Multi-Stack Monorepo
 
-一个 pnpm 单仓里的三个可展示前端项目，共享同一套设计令牌与 Vue 组件库。用途是求职作品集与客户展示：每个应用都能独立启动、构建、测试，互不依赖。
+> **在线交互展台（GitHub Pages）**：https://qlheric.github.io/frontend-showcase/  
+> 一个 pnpm Monorepo 下的三套生产级前端工程（**Vue 3.5 + React 19 / TS 7 + Nuxt 4 SSR**），共享 **294 枚 DTCG 2025.10 设计令牌**与 **19 个 Reka UI 无障碍组件**，并为每个模块打造独立视觉性格与实时 3D 交互舞台（Three.js WebGL + Canvas2D 3D 无缝回退）。
 
-| 项目 | 目录 | 技术栈 | 展示重点 |
+| 模块 | 目录 | 技术栈 | 3D 交互与核心工程亮点 |
 | --- | --- | --- | --- |
-| A · Ops Console 运营中后台 | `apps/admin-vue` | Vue 3.5、Pinia + Pinia Colada、vue-router、TanStack Table/Virtual、ECharts、vue-i18n、MSW | 10 万行虚拟滚动表格、schema 驱动审批表单、按钮级权限、命令面板、中英双语 |
-| B · Pulse 实时数据指挥舱 | `apps/console-react` | React 19、TypeScript 7、Vite 8、ECharts、motion、Radix、MSW | Web Worker 事件流、时间轴回放、图表交叉筛选、Container Query 大屏 |
-| C · Forge AI Agent 工作台 | `apps/agent-nuxt` | Nuxt 4、Nitro、SSE、@xyflow/vue、markdown-it、DOMPurify、Shiki | SSR + SEO、Nitro BFF 流式对话与工具调用可视化、Markdown 消毒、工作流画布 |
-| 设计令牌 | `packages/tokens` | Style Dictionary 5、DTCG 2025.10 | 三层令牌 → CSS 变量 + 类型 + 文档页，294 个令牌 × 2 主题 |
-| 组件库 | `packages/ui-vue` | Vue 3.5、Reka UI、Storybook 11 | 19 个组件 + 2 个 composable，样式全部来自令牌，axe 可访问性断言 |
-| 作品集入口 | `portfolio/` | 纯 HTML + CSS + 一个 ES 模块 | 串联三个项目、设计系统与工程实践的静态入口页 |
+| **Forge · AI Agent 工作台** | `apps/agent-nuxt` | Nuxt 4 SSR、Three.js、Nitro SSE、@xyflow/vue、DOMPurify、Shiki | 炽焰激光橙视觉、Three.js 3D 管线星核 + 首屏 3 场景活沙箱、Nitro BFF 流式对话、脉冲能量工作流画布 |
+| **Pulse · 实时数据指挥舱** | `apps/console-react` | React 19、TypeScript 7、Three.js、Web Worker、ECharts、motion、Radix | 航天荧光青视觉、WebGL 3D 边缘拓扑球体（节点点击联动全局筛选）、160 evt/s Worker 流、时间轴回放、2560×1440 大屏 |
+| **Ops Console · 运营中后台** | `apps/admin-vue` | Vue 3.5、Pinia + Colada、TanStack Table/Virtual、ECharts、vue-i18n、MSW | 翠玉玻璃企服视觉、3D 磁吸倾斜 KPI 卡、10 万行虚拟滚动表、JSON Schema 审批表单、按钮级 RBAC、⌘K 命令面板 |
+| **设计令牌引擎** | `packages/tokens` | Style Dictionary 5、DTCG 2025.10 | 三层语义令牌 → CSS 变量 + TS 类型 + 文档页，294 令牌 × 2 主题 |
+| **共享组件库** | `packages/ui-vue` | Vue 3.5、Reka UI、Storybook 11 | 19 无障碍组件 + 2 composable，axe-core serious/critical 0 违规 |
+| **作品集总门户** | `portfolio/` | 纯静态 HTML + CSS + 原生 60fps 3D 透视引擎 | 极光陶瓷白 3D 架构星环、4 套实时令牌皮肤切换、一屏漫游空间展台与全屏高清灯箱 |
+
+### 实机渲染预览
+
+| Forge · 3D 执行星核与脉冲工作流 | Pulse · WebGL 3D 拓扑指挥舱 | Ops Console · 翠玉玻璃中后台 |
+| :---: | :---: | :---: |
+| ![Forge 3D Agent 工作台](./portfolio/assets/agent-workflows.png) | ![Pulse 3D 实时指挥舱](./portfolio/assets/console-live.png) | ![Ops Console 企业中后台](./portfolio/assets/admin-dashboard.png) |
 
 ## 快速开始
 
