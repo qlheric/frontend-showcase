@@ -573,6 +573,11 @@
   position: relative;
   display: flex;
   gap: 10px;
+  /* Never squeeze cards to fit the panel. `overflow: hidden` (needed to clip the
+     severity rail to the rounded corners) zeroes the flex automatic minimum size,
+     so without this the list compresses its cards — clipping their content —
+     instead of scrolling once it is taller than the panel. */
+  flex: 0 0 auto;
   padding: 9px 10px 9px 12px;
   border-radius: var(--radius-md);
   background: var(--color-bg-raised);

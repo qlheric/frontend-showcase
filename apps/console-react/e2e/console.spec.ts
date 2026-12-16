@@ -202,4 +202,30 @@ test.describe('Pulse console', () => {
     await expect(page.locator('.timeline__status')).toContainText('回放');
     await expect(page.getByRole('button', { name: '回到实时' })).toBeEnabled();
   });
+
+  test('keeps alert cards at full height and scrolls the feed once it overflows', async ({ page }) => {
+    test.setTimeout(120_000);
+
+    const feed = page.locator('.feed');
+    await expect(feed.locator('.feed__item').first()).toBeVisible();
+
+    // Wait until the live stream has produced more alerts than fit in the panel.
+    await expect
+      .poll(async () => feed.evaluate((node) => node.scrollHeight - node.clientHeight), {
+        timeout: 60_000,
+      })
+      .toBeGreaterThan(0);
+
+    // No card may be compressed: its content has to fit its own box. Cards carry
+    // `overflow: hidden` (to clip the severity rail), which zeroes the flex
+    // automatic minimum size — without `flex: 0 0 auto` the list squeezes them
+    // and clips their content instead of scrolling.
+    const clipped = await feed.evaluate(
+      (node) =>
+        [...node.querySelectorAll('.feed__item')].filter(
+          (item) => item.scrollHeight - item.clientHeight > 6,
+        ).length,
+    );
+    expect(clipped).toBe(0);
+  });
 });

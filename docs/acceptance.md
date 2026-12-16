@@ -12,7 +12,7 @@
 | `packages/tokens` | `tsc --noEmit` 退出 0 | `node --test` 8 / 8 | 全仓 0 warning | `dist/tokens.css` 19.3 kB + 类型 + 文档页 | — |
 | `packages/ui-vue` | `vue-tsc --noEmit` 退出 0 | 10 文件 / 101 测试 | 0 warning | `dist/index.js` 36.9 kB + `dist/style.css` 31.6 kB + 声明；Storybook 静态构建成功 | — |
 | `apps/admin-vue` | `vue-tsc --noEmit` 退出 0 | 13 文件 / 103 测试 | 0 warning | `dist/` 构建成功（仪表盘 ECharts chunk 563 kB，触发 >500 kB 警告） | **20 passed**（10 流程 × 桌面 1440×900 / 平板 1024×768） |
-| `apps/console-react` | `tsc --noEmit` 退出 0 | 19 文件 / 135 测试 | 0 warning | `dist/` 构建成功 | **8 passed**（7 桌面流程 + 1 大屏 2560×1440） |
+| `apps/console-react` | `tsc --noEmit` 退出 0 | 19 文件 / 135 测试 | 0 warning | `dist/` 构建成功 | **9 passed**（8 桌面流程 + 1 大屏 2560×1440） |
 | `apps/agent-nuxt` | `nuxt typecheck` 退出 0 | 12 文件 / 116 测试 | 0 warning | `.output/`（Nitro）构建成功 | **11 passed** |
 
 全仓命令（根目录）：`pnpm run typecheck` 退出 0 · `pnpm run test` 退出 0 · `pnpm exec oxlint --deny-warnings .` 退出 0 · `pnpm run build:apps` 退出 0。
@@ -33,6 +33,7 @@
 2. **console-react 关闭对话框后焦点落到 `body`**——Radix 默认 `onCloseAutoFocus` 只尝试聚焦不存在的 `Dialog.Trigger`（对话框由表格程序化打开）。修复：`LiveTable` 暴露 `focusGrid()`，`EventDialog` 用 `onCloseAutoFocus` 交还焦点，并补一条集成回归测试；E2E 时间轴用例的前置等待竞态一并修复。
 3. **组件库内置中文串泄漏到 en-US 界面**——命令面板页脚提示、toast / 对话框可访问名称、Select / Tabs 回退值原先硬编码中文。修复：`packages/ui-vue` 新增 `labels` 接缝（`uiLabels` / `setUiLabels` / `resetUiLabels`，响应式，显式 props 优先），admin-vue 通过 `src/i18n/uiLabels.ts` 在启动与切换语言时同步。
 4. **根脚本 `build:apps` 在 Windows 下不匹配任何项目**——`pnpm --filter './apps/*'` 配合 `pnpm -C` 时按原始工作目录解析路径。修复：根脚本与 CI 全部改为按包名过滤（`@showcase/admin-vue` / `@showcase/console-react` / `@showcase/agent-nuxt`）。
+5. **console-react 告警流在告警增多时卡片被压扁、内容被裁**（用户验收时发现）——卡片带 `overflow: hidden`（用于把严重度色条裁到圆角内），这会把 flex 子项的自动最小尺寸置零，于是列表超高时压缩卡片而不是滚动。修复：`.feed__item` 加 `flex: 0 0 auto`，列表恢复滚动；新增 E2E 回归用例断言「列表溢出后没有任何卡片被裁剪」。
 
 ## 未验证与已知限制
 
