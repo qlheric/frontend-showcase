@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Frontend Showcase · 三种技术栈的前端作品集</title>
+    <meta
+      name="description"
+      content="一个 pnpm 单仓里的三个可展示前端项目（Vue 3.5 SPA、React 19 指挥舱、Nuxt 4 SSR Agent 工作台），共享一套 DTCG 设计令牌与 Vue 组件库。"
+    />
+    <link rel="stylesheet" href="../packages/tokens/dist/tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#projects">跳到项目列表</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <span class="brand">
+          <span class="brand__mark" aria-hidden="true">◆</span>
+          <span class="brand__name">Frontend Showcase</span>
+        </span>
+
+        <nav class="site-nav" aria-label="主导航">
+          <a href="#projects">项目</a>
+          <a href="#design-system">设计系统</a>
+          <a href="#engineering">工程实践</a>
+          <a href="#run">运行</a>
+        </nav>
+
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
+          <span class="theme-toggle__label">切换主题</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="hero__eyebrow">pnpm workspace · 单仓三应用</p>
+        <h1 class="hero__title">三种技术栈，三种工程范式</h1>
+        <p class="hero__lead">
+          三个可独立演示的前端项目，共享同一套设计令牌与组件库：企业级运营中后台、实时数据指挥舱、SSR
+          AI Agent 工作台。每一套都用各自生态里最合适的工具把「难的部分」做对——十万行虚拟滚动、Web
+          Worker 事件流、SSE 流式对话与工具调用可视化。
+        </p>
+        <ul class="chip-row" aria-label="技术栈">
+          <li class="chip">Vue 3.5 SPA</li>
+          <li class="chip">React 19 SPA</li>
+          <li class="chip">Nuxt 4 SSR</li>
+          <li class="chip">DTCG Design Tokens</li>
+          <li class="chip">Reka UI</li>
+          <li class="chip">Playwright E2E</li>
+        </ul>
+      </section>
+
+      <section id="projects" class="section">
+        <header class="section__head">
+          <h2 class="section__title">项目</h2>
+          <p class="section__desc">每个项目都可以单独启动、单独构建、单独测试。</p>
+        </header>
+
+        <div class="project-grid">
+          <article class="project">
+            <figure class="project__media">
+              <img
+                src="./assets/admin-dashboard.png"
+                alt="运营中后台仪表盘截图"
+                loading="lazy"
+                width="1440"
+                height="900"
+              />
+            </figure>
+            <div class="project__body">
+              <p class="project__tag">项目 A · Vue 3.5 SPA</p>
+              <h3 class="project__title">Ops Console · 运营中后台</h3>
+              <p class="project__lead">
+                面向运营团队的企业级中后台：数据密集、权限细碎、表单多变。
+              </p>
+              <ul class="project__points">
+                <li>10 万行虚拟滚动表格：排序、列筛选、列显隐、跨虚拟集全选、键盘导航</li>
+                <li>schema 驱动审批表单：字段、校验、条件联动、分组由 JSON 声明</li>
+                <li>按钮级权限：角色切换即时改变可用动作，禁用态带原因提示</li>
+                <li>命令面板（⌘K）、中英双语 i18n、深浅色主题</li>
+              </ul>
+              <ul class="chip-row chip-row--tight">
+                <li class="chip chip--subtle">Vue 3.5</li>
+                <li class="chip chip--subtle">Pinia</li>
+                <li class="chip chip--subtle">vue-router</li>
+                <li class="chip chip--subtle">TanStack Table / Virtual</li>
+                <li class="chip chip--subtle">ECharts</li>
+                <li class="chip chip--subtle">vue-i18n</li>
+                <li class="chip chip--subtle">MSW</li>
+              </ul>
+              <p class="project__cmd"><code>pnpm run dev:admin</code> → http://localhost:5173</p>
+            </div>
+          </article>
+
+          <article class="project">
+            <figure class="project__media">
+              <img
+                src="./assets/console-live.png"
+                alt="实时数据指挥舱截图"
+                loading="lazy"
+                width="1440"
+                height="900"
+              />
+            </figure>
+            <div class="project__body">
+              <p class="project__tag">项目 B · React 19 SPA</p>
+              <h3 class="project__title">Pulse · 实时数据指挥舱</h3>
+              <p class="project__lead">
+                高频事件流驱动的监控指挥舱：既要实时，又要能回放，还要在大屏上站得住。
+              </p>
+              <ul class="project__points">
+                <li>Web Worker 事件流：生成与聚合都在 worker，主线程只订阅渲染</li>
+                <li>时间轴回放：暂停固定光标、后台持续缓冲、随时回到实时边缘</li>
+                <li>图表交叉筛选：三视图联动，KPI 与告警流同步收敛</li>
+                <li>Container Query 适配到 2560×1440 大屏，motion 负责状态过渡</li>
+              </ul>
+              <ul class="chip-row chip-row--tight">
+                <li class="chip chip--subtle">React 19</li>
+                <li class="chip chip--subtle">TypeScript 7</li>
+                <li class="chip chip--subtle">Vite 8</li>
+                <li class="chip chip--subtle">ECharts</li>
+                <li class="chip chip--subtle">motion</li>
+                <li class="chip chip--subtle">Radix</li>
+                <li class="chip chip--subtle">MSW</li>
+              </ul>
+              <p class="project__cmd"><code>pnpm run dev:console</code> → http://localhost:5174</p>
+            </div>
+          </article>
+
+          <article class="project">
+            <figure class="project__media">
+              <img
+                src="./assets/agent-chat.png"
+                alt="AI Agent 工作台对话截图"
+                loading="lazy"
+                width="1440"
+                height="900"
+              />
+            </figure>
+            <div class="project__body">
+              <p class="project__tag">项目 C · Nuxt 4 SSR</p>
+              <h3 class="project__title">Forge · AI Agent 工作台</h3>
+              <p class="project__lead">
+                既要 SEO 友好的落地页，也要能扛住流式对话与工作流编排的工作台。
+              </p>
+              <ul class="project__points">
+                <li>SSR + SEO：服务端渲染、canonical / OG、JSON-LD、sitemap、robots</li>
+                <li>Nitro BFF 流式对话：SSE 逐 token 推送，工具调用过程可视化</li>
+                <li>Markdown 全链路消毒（DOMPurify）+ Shiki 代码高亮</li>
+                <li>工作流画布：节点编排、条件分支、模拟运行与逐步状态</li>
+              </ul>
+              <ul class="chip-row chip-row--tight">
+                <li class="chip chip--subtle">Nuxt 4</li>
+                <li class="chip chip--subtle">Nitro</li>
+                <li class="chip chip--subtle">SSE</li>
+                <li class="chip chip--subtle">@xyflow/vue</li>
+                <li class="chip chip--subtle">markdown-it</li>
+                <li class="chip chip--subtle">DOMPurify</li>
+                <li class="chip chip--subtle">Shiki</li>
+              </ul>
+              <p class="project__cmd"><code>pnpm run dev:agent</code> → http://localhost:3000</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="design-system" class="section">
+        <header class="section__head">
+          <h2 class="section__title">设计系统</h2>
+          <p class="section__desc">
+            一套 DTCG 2025.10 令牌 → CSS 变量 → 组件库，三个应用共用，视觉不靠约定靠编译产物。
+          </p>
+        </header>
+
+        <div class="ds-grid">
+          <div class="panel">
+            <h3 class="panel__title">三层令牌</h3>
+            <ul class="panel__list">
+              <li><strong>Primitive</strong> — 原始色板、字阶、间距、圆角、阴影、动效，不带语义</li>
+              <li><strong>Semantic</strong> — 角色化别名（<code>color.text.primary</code> 等），按主题各一份</li>
+              <li><strong>Component</strong> — 组件槽位（<code>button.primary.bg</code> 等），主题无关</li>
+            </ul>
+            <p class="panel__note">294 个令牌 × 2 主题；组件只引用语义层与组件层，绝不直连原始值。</p>
+          </div>
+
+          <div class="panel">
+            <h3 class="panel__title">品牌色阶</h3>
+            <div class="swatches" role="img" aria-label="品牌色阶 50 到 900">
+              <span class="swatch" style="background: var(--color-brand-50)"></span>
+              <span class="swatch" style="background: var(--color-brand-100)"></span>
+              <span class="swatch" style="background: var(--color-brand-200)"></span>
+              <span class="swatch" style="background: var(--color-brand-300)"></span>
+              <span class="swatch" style="background: var(--color-brand-400)"></span>
+              <span class="swatch" style="background: var(--color-brand-500)"></span>
+              <span class="swatch" style="background: var(--color-brand-600)"></span>
+              <span class="swatch" style="background: var(--color-brand-700)"></span>
+              <span class="swatch" style="background: var(--color-brand-800)"></span>
+              <span class="swatch" style="background: var(--color-brand-900)"></span>
+            </div>
+            <h3 class="panel__title panel__title--tight">中性色阶</h3>
+            <div class="swatches" role="img" aria-label="中性色阶 0 到 1000">
+              <span class="swatch" style="background: var(--color-neutral-0)"></span>
+              <span class="swatch" style="background: var(--color-neutral-100)"></span>
+              <span class="swatch" style="background: var(--color-neutral-200)"></span>
+              <span class="swatch" style="background: var(--color-neutral-300)"></span>
+              <span class="swatch" style="background: var(--color-neutral-400)"></span>
+              <span class="swatch" style="background: var(--color-neutral-500)"></span>
+              <span class="swatch" style="background: var(--color-neutral-600)"></span>
+              <span class="swatch" style="background: var(--color-neutral-700)"></span>
+              <span class="swatch" style="background: var(--color-neutral-800)"></span>
+              <span class="swatch" style="background: var(--color-neutral-900)"></span>
+              <span class="swatch" style="background: var(--color-neutral-1000)"></span>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 class="panel__title">组件库</h3>
+            <p class="panel__text">
+              <code>@showcase/ui-vue</code>：19 个组件 + 2 个 composable，基于 Reka UI 无头原语，样式全部来自令牌。
+            </p>
+            <ul class="panel__list panel__list--compact">
+              <li>表单：Field / Input / Select / Checkbox / RadioGroup</li>
+              <li>展示：Card / Badge / Avatar / Tabs / Table</li>
+              <li>浮层：Modal / Drawer / Tooltip / CommandPalette / Toast</li>
+            </ul>
+            <p class="panel__links">
+              <a href="../packages/ui-vue/storybook-static/index.html">Storybook</a>
+              <a href="../packages/tokens/dist/tokens.html">令牌文档页</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="engineering" class="section">
+        <header class="section__head">
+          <h2 class="section__title">工程实践</h2>
+          <p class="section__desc">能展示的不只是界面，还有它是怎么被验证的。</p>
+        </header>
+
+        <div class="facts">
+          <div class="fact">
+            <p class="fact__value">单仓</p>
+            <p class="fact__label">pnpm workspace，依赖一次性安装，脚本按包过滤</p>
+          </div>
+          <div class="fact">
+            <p class="fact__value">全绿</p>
+            <p class="fact__label">typecheck / unit / build / lint 逐包可复现</p>
+          </div>
+          <div class="fact">
+            <p class="fact__value">axe</p>
+            <p class="fact__label">关键视图带可访问性断言，serious 级违规必须为 0</p>
+          </div>
+          <div class="fact">
+            <p class="fact__value">E2E</p>
+            <p class="fact__label">Playwright 真实运行，覆盖主流程与大屏场景</p>
+          </div>
+        </div>
+
+        <ul class="notes">
+          <li>TypeScript 版本分治：Vue 三包固定 TS 6（vue-tsc 与 TS 7 不兼容），React 应用用 TS 7，见 ADR 0001。</li>
+          <li>CI 三个 job：packages（令牌 + 组件库 + Storybook）、apps（typecheck / test / build）、e2e（Playwright）。</li>
+          <li>Mock 优先：MSW 与服务端确定性 Mock LLM，无密钥、无外网，演示可复现。</li>
+        </ul>
+      </section>
+
+      <section id="run" class="section">
+        <header class="section__head">
+          <h2 class="section__title">运行</h2>
+          <p class="section__desc">在仓库根目录执行。</p>
+        </header>
+
+        <div class="commands">
+          <div class="command">
+            <code>pnpm install</code>
+            <button type="button" class="copy" data-copy="pnpm install">复制</button>
+          </div>
+          <div class="command">
+            <code>pnpm run build:packages</code>
+            <button type="button" class="copy" data-copy="pnpm run build:packages">复制</button>
+          </div>
+          <div class="command">
+            <code>pnpm run dev:admin</code>
+            <button type="button" class="copy" data-copy="pnpm run dev:admin">复制</button>
+          </div>
+          <div class="command">
+            <code>pnpm run dev:console</code>
+            <button type="button" class="copy" data-copy="pnpm run dev:console">复制</button>
+          </div>
+          <div class="command">
+            <code>pnpm run dev:agent</code>
+            <button type="button" class="copy" data-copy="pnpm run dev:agent">复制</button>
+          </div>
+          <div class="command">
+            <code>pnpm run storybook</code>
+            <button type="button" class="copy" data-copy="pnpm run storybook">复制</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        本页依赖已构建的令牌与组件库产物：先执行 <code>pnpm run build:packages</code>，再直接打开
+        <code>portfolio/index.html</code>。
+      </p>
+      <p class="site-footer__meta">截图由 <code>portfolio/scripts/capture.mjs</code> 生成。</p>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
