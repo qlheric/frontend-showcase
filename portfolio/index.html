@@ -310,6 +310,9 @@
       <p class="site-footer__meta">截图由 <code>portfolio/scripts/capture.mjs</code> 生成。</p>
     </footer>
 
-    <script type="module" src="./main.js"></script>
+    <!-- Classic deferred script on purpose: ES modules are blocked by CORS when the
+         page is opened straight from disk (file://), which would disable the theme
+         toggle and the copy buttons. -->
+    <script src="./main.js" defer></script>
   </body>
 </html>
