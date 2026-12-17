@@ -76,7 +76,12 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Build workspace packages
         run: pnpm run build:packages
+      - name: Build agent-nuxt Nitro output for E2E
+        run: pnpm --filter @showcase/agent-nuxt build
       - name: Install Chromium
-        run: pnpm exec playwright install --with-deps chromium
+        run: pnpm --filter @showcase/console-react exec playwright install --with-deps chromium
       - name: Run E2E suites
-        run: pnpm --filter @showcase/admin-vue --filter @showcase/console-react --filter @showcase/agent-nuxt test:e2e
+        run: |
+          pnpm --filter @showcase/admin-vue test:e2e
+          pnpm --filter @showcase/console-react test:e2e
+          pnpm --filter @showcase/agent-nuxt test:e2e
