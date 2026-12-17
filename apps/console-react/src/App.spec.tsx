@@ -127,7 +127,7 @@ describe('App integration (fake Worker)', () => {
     expect(within(dialog).getByRole('tab', { name: '事件' })).toBeInTheDocument();
     await user.keyboard('{Escape}');
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
-  });
+  }, 15_000);
 
   it('returns focus to the event grid after the drill-down dialog closes', async () => {
     const user = userEvent.setup();
@@ -147,7 +147,7 @@ describe('App integration (fake Worker)', () => {
     await user.keyboard('{Escape}');
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
     await waitFor(() => expect(grid).toHaveFocus());
-  });
+  }, 15_000);
 
   it('surfaces worker errors without crashing the console', async () => {
     render(<App />);

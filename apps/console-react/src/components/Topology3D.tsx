@@ -102,16 +102,22 @@ export function Topology3D({
     window.addEventListener('pointerup', onPointerUp);
 
     let renderer: THREE.WebGLRenderer | null = null;
-    try {
-      renderer = new THREE.WebGLRenderer({
-        canvas,
-        antialias: true,
-        alpha: true,
-        powerPreference: 'high-performance',
-      });
-    } catch (error) {
-      console.debug('[Topology3D] WebGL unavailable, falling back to 3D Canvas2D', error);
-      renderer = null;
+    const probe = typeof document !== 'undefined' ? document.createElement('canvas') : null;
+    const canTryWebGL =
+      typeof WebGLRenderingContext !== 'undefined' &&
+      Boolean(probe && (probe.getContext('webgl2') || probe.getContext('webgl')));
+    if (canTryWebGL) {
+      try {
+        renderer = new THREE.WebGLRenderer({
+          canvas,
+          antialias: true,
+          alpha: true,
+          powerPreference: 'high-performance',
+        });
+      } catch (error) {
+        console.debug('[Topology3D] WebGL unavailable, falling back to 3D Canvas2D', error);
+        renderer = null;
+      }
     }
 
     let disposeScene: (() => void) | null = null;
@@ -439,7 +445,6 @@ export function Topology3D({
             <motion.button
               key={bar.id}
               type="button"
-              layout
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
               className={`topo__card ${bar.selected ? 'is-selected' : ''} ${bar.dimmed ? 'is-dimmed' : ''}`}

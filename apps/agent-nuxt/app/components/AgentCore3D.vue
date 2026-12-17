@@ -88,16 +88,22 @@ onMounted(() => {
   // Try Three.js WebGL first; gracefully fall back to high-DPI 3D projection Canvas2D
   // so software-only or restricted headless browsers still render a vivid 3D scene.
   let renderer: THREE.WebGLRenderer | null = null;
-  try {
-    renderer = new THREE.WebGLRenderer({
-      canvas,
-      antialias: true,
-      alpha: true,
-      powerPreference: 'high-performance',
-    });
-  } catch (error) {
-    console.debug('[AgentCore3D] WebGL unavailable, switching to 3D Canvas2D fallback', error);
-    renderer = null;
+  const probe = typeof document !== 'undefined' ? document.createElement('canvas') : null;
+  const canTryWebGL =
+    typeof WebGLRenderingContext !== 'undefined' &&
+    Boolean(probe && (probe.getContext('webgl2') || probe.getContext('webgl')));
+  if (canTryWebGL) {
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance',
+      });
+    } catch (error) {
+      console.debug('[AgentCore3D] WebGL unavailable, switching to 3D Canvas2D fallback', error);
+      renderer = null;
+    }
   }
 
   if (renderer) {
